@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ *  Design tokens — the subtle, near-monochromatic hero palette.
+ * ------------------------------------------------------------------ */
+:root {
+  --bg: #efeeea; /* warm ivory */
+  --ink: #151515; /* primary text, near-black */
+  --ink-soft: #55534f; /* secondary text */
+  --champagne: #d9c7a8;
+  --beige: #d8d1c7;
+  --copper: #b78260; /* muted copper accent */
+  --fluid-ink: #202020;
+
+  --edge: clamp(22px, 3.1vw, 58px); /* page gutter */
+  --easing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-copper: var(--copper);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-display), "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden; /* allow vertical scroll; never scroll horizontally */
+}
+
+/* The single global liquid-glass canvas: fixed, behind all page content, never
+   intercepts pointer events (so it can't block clicks, scroll, or selection). */
+.global-glass {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* universal backdrop: all section content layers above it */
+  pointer-events: none;
+}
+
+/* Accessible-only text (kept in a11y tree + layout flow when needed). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Native cursor stays visible (usability first). Clickable elements get an
+   explicit pointer so intent is always legible over the fluid canvas. */
+a,
+button,
+.motion-toggle,
+.nav__link,
+.wordmark {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

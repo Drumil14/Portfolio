@@ -1,0 +1,366 @@
+/* ================================================================== *
+ *  APPLYFLOW case study — signature styles.
+ *  Reuses the shared .cs-* system (case-study.css); adds the scroll-driven
+ *  workflow journey (.wj), the AI pipeline (.aip), and engineering notes (.af).
+ * ================================================================== */
+
+/* ---------- Workflow journey (sticky pipeline + scrolling panels) ---------- */
+.wj {
+  position: relative;
+  margin-top: 1.5rem;
+}
+
+.wj__flow {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  padding: 1.1rem var(--edge) 1.2rem;
+}
+.wj__track {
+  position: relative;
+  height: 1px;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  max-width: var(--cs-max);
+  margin: 0 auto 0.9rem;
+}
+.wj__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--copper);
+  transform-origin: left;
+  transition: transform 0.6s var(--easing);
+}
+.wj__steps {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: var(--cs-max);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+.wj__step {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  color: var(--ink-soft);
+  opacity: 0.5;
+  transition: opacity 0.4s var(--easing), color 0.4s var(--easing);
+}
+.wj__step--done {
+  opacity: 0.8;
+}
+.wj__step--active {
+  opacity: 1;
+  color: var(--ink);
+}
+.wj__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  background: var(--bg);
+  flex: none;
+  transition: background 0.4s var(--easing), border-color 0.4s var(--easing);
+}
+.wj__step--done .wj__dot,
+.wj__step--active .wj__dot {
+  background: var(--copper);
+  border-color: var(--copper);
+}
+.wj__step-index {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+.wj__step-name {
+  font-size: clamp(0.74rem, 0.9vw, 0.9rem);
+  letter-spacing: 0.02em;
+}
+
+.wj__panels {
+  max-width: var(--cs-max);
+  margin: 0 auto;
+  padding: 0 var(--edge);
+}
+.wj__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  column-gap: clamp(2rem, 4vw, 5rem);
+  align-items: center;
+  min-height: 72vh;
+  opacity: 0.5;
+  transition: opacity 0.5s var(--easing);
+}
+.wj__panel--active {
+  opacity: 1;
+}
+/* The last panel sizes to its content (plus modest breathing room) rather than
+   reserving a full 72vh, which otherwise leaves a large empty band between the
+   final stage and the next chapter. */
+.wj__panel:last-child {
+  min-height: auto;
+  padding-bottom: clamp(3rem, 7vh, 6rem);
+}
+.wj__panel:nth-child(even) .wj__panel-text {
+  order: 2;
+}
+.wj__panel-index {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--copper);
+  margin-bottom: 1rem;
+}
+.wj__panel-name {
+  margin: 0 0 0.9rem;
+  font-weight: 400;
+  font-size: clamp(2rem, 3.4vw, 3.2rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+}
+.wj__panel-oneliner {
+  margin: 0 0 1.2rem;
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  line-height: 1.3;
+  color: var(--ink);
+}
+.wj__panel-body {
+  margin: 0;
+  max-width: 44ch;
+  font-size: clamp(0.92rem, 1.02vw, 1.04rem);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.wj__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem 2.4rem;
+  margin-top: 1.8rem;
+}
+.wj__chip-label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.wj__chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.wj__chip {
+  font-size: 0.74rem;
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  padding: 0.3em 0.7em;
+  border-radius: 999px;
+}
+
+/* ---------- AI pipeline ---------- */
+.aip {
+  margin-top: 2.5rem;
+}
+.aip__flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.aip__node {
+  padding: 0.75em 1.2em;
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: clamp(0.78rem, 0.95vw, 0.92rem);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  max-width: 320px;
+  transition: color 0.3s var(--easing), background 0.3s var(--easing),
+    border-color 0.3s var(--easing);
+}
+.aip__node:disabled {
+  cursor: default;
+}
+.aip__node:not(:disabled):hover {
+  border-color: color-mix(in srgb, var(--ink) 44%, transparent);
+}
+.aip__node--active {
+  color: var(--bg);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.aip__node--input,
+.aip__node--output {
+  border-radius: 999px;
+}
+.aip__node--decision {
+  transform: skewX(-0deg);
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--copper) 50%, transparent);
+}
+.aip__node--external {
+  border-color: color-mix(in srgb, var(--copper) 55%, transparent);
+}
+.aip__node--external.aip__node--active {
+  background: var(--copper);
+  border-color: var(--copper);
+}
+.aip__node--muted {
+  color: var(--ink-soft);
+  border-style: dashed;
+}
+.aip__conn {
+  width: 1px;
+  height: 26px;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+}
+.aip__conn--split {
+  height: 20px;
+}
+.aip__conn--merge {
+  height: 26px;
+}
+.aip__branch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  width: 100%;
+  max-width: 620px;
+  position: relative;
+  padding-top: 0.4rem;
+}
+.aip__branch::before {
+  /* horizontal connector across the two paths */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 25%;
+  right: 25%;
+  height: 1px;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+}
+.aip__path {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.aip__label {
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.aip__label--ok {
+  color: var(--copper);
+}
+.aip__label--muted {
+  color: var(--ink-soft);
+}
+.aip__detail {
+  margin: 2.4rem auto 0;
+  max-width: 60ch;
+  text-align: center;
+}
+.aip__detail-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+.aip__detail-body {
+  margin: 0.7rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.aip__caption {
+  margin: 1.6rem auto 0;
+  max-width: 62ch;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* ---------- engineering notes + stack ---------- */
+.af-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.6rem, 3vw, 2.6rem);
+  margin-top: 4rem;
+}
+.af-note__title {
+  margin: 0 0 0.7rem;
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.af-note__body {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.af-stack {
+  margin-top: 3rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.af-stack__label {
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.af-stack__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.af-chip {
+  font-size: 0.76rem;
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  padding: 0.35em 0.75em;
+  border-radius: 999px;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1023px) {
+  .wj__panel,
+  .af-notes {
+    grid-template-columns: 1fr;
+  }
+  .wj__panel {
+    min-height: 0;
+    gap: 2rem;
+    padding: 6vh 0;
+    opacity: 1;
+  }
+  .wj__panel:nth-child(even) .wj__panel-text {
+    order: 0;
+  }
+  .wj__step-name {
+    display: none;
+  }
+  .wj__flow {
+    top: 0;
+  }
+  .aip__branch {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .aip__branch::before {
+    display: none;
+  }
+}

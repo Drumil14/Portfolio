@@ -1,0 +1,15 @@
+.fluid-engine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fluid-engine[data-contained] {
+  position: absolute;
+}
+
+.fluid-engine__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

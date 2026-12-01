@@ -1,0 +1,413 @@
+/* ================================================================== *
+ *  HERO — layout, typography & composition (matches approved mockup)
+ * ================================================================== */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  /* Transparent so the global glass canvas (behind) shows through; the ivory
+     base comes from <body>. */
+  background: transparent;
+  overflow: hidden;
+  /* stirring the fluid is a drag gesture — never select the headline text */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The big headline (DOM): accessible + static fallback + measurement source.
+   Visible until the simulation comes online, then handed to the canvas. */
+.hero__headline {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  z-index: 1;
+  pointer-events: none;
+  font-weight: 400;
+  transition: opacity 0.5s var(--easing);
+}
+.hero--fluid .hero__headline {
+  opacity: 0; /* canvas renders the refracted type while fluid is live */
+}
+
+/* WebGL fluid + display-type renderer. Opaque layer above the DOM headline,
+   below the crisp UI text. Invisible until the simulation comes online. */
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s var(--easing);
+}
+.hero--fluid .hero__canvas {
+  opacity: 1;
+}
+
+/* Extremely subtle paper grain over the whole scene. */
+.hero__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hero__ui {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+/* ---------- rotating headline typography ---------- */
+.hero__hl-first,
+.hero__hl-anchor {
+  position: absolute;
+  display: inline-block;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 11vw, 12.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+/* first word, upper-left — clip box provides the reveal mask for rotation.
+   Full usable width so the longest title (FULL-STACK) never clips. */
+.hero__hl-first {
+  top: 24%;
+  left: calc(var(--edge) - 0.01em);
+  width: calc(100vw - 2 * var(--edge));
+  overflow: hidden;
+  padding: 0.06em 0;
+}
+/* ENGINEER, anchored lower-right, stationary */
+.hero__hl-anchor {
+  top: 52%;
+  right: calc(var(--edge) - 0.03em);
+}
+.hero__hl-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.hero__hl-word--incoming {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.hero__hl-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ---------- shared small editorial type ---------- */
+.eyebrow {
+  font-size: clamp(0.62rem, 0.78vw, 0.8rem);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.eyebrow--soft {
+  color: var(--ink-soft);
+}
+
+/* ---------- top row: wordmark + navigation ---------- */
+.hero__top {
+  position: absolute;
+  top: var(--edge);
+  left: var(--edge);
+  right: var(--edge);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.wordmark {
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1.15vw, 1.15rem);
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.1rem, 2.4vw, 2.6rem);
+}
+.nav__link {
+  position: relative;
+  font-size: clamp(0.64rem, 0.8vw, 0.82rem);
+  font-weight: 400;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+  display: inline-block;
+  padding: 0.15em 0;
+}
+/* masked rollover: two stacked copies, second slides up on hover/focus */
+.nav__link-inner {
+  display: block;
+  position: relative;
+  transition: transform 0.5s var(--easing);
+}
+.nav__link-inner span {
+  display: block;
+}
+.nav__link-inner span:nth-child(2) {
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+.nav__link:hover .nav__link-inner,
+.nav__link:focus-visible .nav__link-inner {
+  transform: translateY(-100%);
+}
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--copper);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--easing);
+}
+.nav__link:hover::after,
+.nav__link:focus-visible::after {
+  transform: scaleX(1);
+}
+.nav__link:focus-visible {
+  outline: 1px solid var(--copper);
+  outline-offset: 4px;
+}
+
+/* motion toggle switch */
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  background: none;
+  border: 0;
+  padding: 0.15em 0;
+  cursor: pointer;
+  color: var(--ink);
+}
+.motion-toggle__label {
+  font-size: clamp(0.64rem, 0.8vw, 0.82rem);
+  font-weight: 400;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+.motion-toggle__track {
+  position: relative;
+  width: 2.5em;
+  height: 1.25em;
+  border-radius: 1em;
+  background: var(--ink);
+  transition: background 0.4s var(--easing);
+}
+.motion-toggle[aria-pressed="false"] .motion-toggle__track {
+  background: #c7c3bb;
+}
+.motion-toggle__thumb {
+  position: absolute;
+  top: 0.18em;
+  left: 0.18em;
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 50%;
+  background: var(--bg);
+  transition: transform 0.4s var(--easing);
+}
+.motion-toggle[aria-pressed="true"] .motion-toggle__thumb {
+  transform: translateX(1.25em);
+}
+.motion-toggle:focus-visible {
+  outline: 1px solid var(--copper);
+  outline-offset: 4px;
+}
+
+/* ---------- lower-left intro statement ---------- */
+.hero__intro {
+  position: absolute;
+  top: 70%;
+  left: var(--edge);
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(0.68rem, 0.84vw, 0.86rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 2;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.hero__intro .accent {
+  color: var(--copper);
+}
+
+/* ---------- bottom row ---------- */
+.hero__status {
+  position: absolute;
+  left: var(--edge);
+  bottom: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+}
+.hero__status-dot {
+  width: 0.56em;
+  height: 0.56em;
+  border-radius: 50%;
+  background: var(--copper);
+  flex: none;
+  box-shadow: 0 0 0 0 rgba(183, 130, 96, 0.5);
+  animation: statusPulse 3.2s var(--easing) infinite;
+}
+@keyframes statusPulse {
+  0% { box-shadow: 0 0 0 0 rgba(183, 130, 96, 0.45); }
+  70% { box-shadow: 0 0 0 7px rgba(183, 130, 96, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(183, 130, 96, 0); }
+}
+
+.hero__scroll {
+  position: absolute;
+  right: var(--edge);
+  bottom: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+.hero__scroll-arrow {
+  display: inline-block;
+  animation: scrollNudge 2.4s var(--easing) infinite;
+}
+@keyframes scrollNudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* ---------- entrance states ---------- */
+.reveal {
+  will-change: transform, opacity;
+}
+
+/* motion disabled: silence non-essential decorative motion */
+.hero--still .hero__status-dot,
+.hero--still .hero__scroll-arrow {
+  animation: none;
+}
+/* FOUC guard: hide the UI layer (opacity only — never a transform, which GSAP
+   would misparse as a pixel offset) until the entrance timeline is armed. */
+.hero[data-phase="loading"] .hero__ui {
+  opacity: 0;
+}
+
+/* ---------- custom cursor ---------- */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  pointer-events: none;
+  z-index: 50;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: normal;
+  transition: width 0.3s var(--easing), height 0.3s var(--easing),
+    background 0.3s var(--easing), opacity 0.3s var(--easing);
+}
+.cursor--hover {
+  width: 44px;
+  height: 44px;
+  background: rgba(21, 21, 21, 0.1);
+}
+
+/* ================================================================== *
+ *  RESPONSIVE — recompose rather than shrink
+ * ================================================================== */
+
+/* Tablet portrait & below */
+@media (max-width: 1024px) {
+  .hero__hl-first,
+  .hero__hl-anchor {
+    font-size: clamp(2.6rem, 13.5vw, 10rem);
+  }
+  .hero__hl-first {
+    top: 28%;
+  }
+  .hero__hl-anchor {
+    top: 50%;
+  }
+  .hero__intro {
+    top: auto;
+    bottom: calc(var(--edge) + 3.4em);
+    max-width: 40ch;
+  }
+}
+
+/* Phones */
+@media (max-width: 680px) {
+  :root {
+    --edge: 20px;
+  }
+  .hero__top {
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+  .nav {
+    gap: 1.1rem;
+    flex-wrap: wrap;
+  }
+  .hero__hl-first,
+  .hero__hl-anchor {
+    font-size: clamp(2.4rem, 14.5vw, 6rem);
+    letter-spacing: -0.03em;
+  }
+  .hero__hl-first {
+    top: 24%;
+    left: var(--edge);
+  }
+  .hero__hl-anchor {
+    top: 40%;
+    right: var(--edge);
+  }
+  .hero__intro {
+    top: auto;
+    bottom: calc(var(--edge) + 4.6em);
+    left: var(--edge);
+    right: var(--edge);
+    max-width: none;
+    font-size: 0.68rem;
+    line-height: 1.95;
+  }
+  .hero__status {
+    bottom: var(--edge);
+  }
+  .hero__scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero__hl-first,
+  .hero__hl-anchor {
+    font-size: 13.5vw;
+  }
+}
