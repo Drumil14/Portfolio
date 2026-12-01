@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { OrbitCaseStudy } from "@/components/case-study/OrbitCaseStudy";
+import { SiteFooter } from "@/components/footer/SiteFooter";
 
 export const metadata: Metadata = {
   title: "Orbit — Case Study · Drumil Mistry",
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function OrbitCaseStudyPage() {
-  return <OrbitCaseStudy />;
+  return (
+    <>
+      <OrbitCaseStudy />
+      <SiteFooter />
+    </>
+  );
 }

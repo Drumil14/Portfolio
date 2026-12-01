@@ -1,0 +1,315 @@
+/* ================================================================== *
+ *  CONTACT + GLOBAL FOOTER — the closing experience.
+ *  Shared design system (ivory, near-black Geist, copper, global glass).
+ *  A typography-driven contact statement and a minimal reusable footer with
+ *  an oversized wordmark. Namespaces: .contact / .site-footer / .foot / .c-link
+ * ================================================================== */
+
+/* ---------- shared rollover link ---------- */
+.c-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+.c-link__inner {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  line-height: 1.35;
+}
+.c-link__inner span {
+  display: block;
+  transition: transform 0.5s var(--easing);
+}
+.c-link__inner span:nth-child(2) {
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+.c-link:hover .c-link__inner span,
+.c-link:focus-visible .c-link__inner span {
+  transform: translateY(-100%);
+}
+.c-link__inner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--copper);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--easing);
+}
+.c-link:hover .c-link__inner::after,
+.c-link:focus-visible .c-link__inner::after {
+  transform: scaleX(1);
+}
+.c-link__arrow {
+  font-size: 0.82em;
+  color: var(--ink-soft);
+  transition: transform 0.4s var(--easing), color 0.3s var(--easing);
+}
+.c-link:hover .c-link__arrow {
+  transform: translate(0.22em, -0.22em);
+  color: var(--copper);
+}
+
+/* ================================================================== *
+ *  CONTACT
+ * ================================================================== */
+.contact {
+  position: relative;
+  background: transparent;
+  padding: clamp(6rem, 18vh, 15rem) 0 clamp(4rem, 10vh, 9rem);
+}
+.contact__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--edge);
+}
+.contact__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  font-size: clamp(0.64rem, 0.8vw, 0.8rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: clamp(1.8rem, 4vh, 3rem);
+}
+.contact__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--copper);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--copper) 55%, transparent);
+  animation: contact-pulse 2.6s var(--easing) infinite;
+}
+@keyframes contact-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--copper) 45%, transparent); }
+  70% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--copper) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--copper) 0%, transparent); }
+}
+
+.contact__head {
+  margin: 0 0 clamp(2.6rem, 6vh, 5rem);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 10.5vw, 9.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.contact__line {
+  display: block;
+}
+/* asymmetric second line — echoes the hero composition */
+.contact__line--1 {
+  margin-left: clamp(1.5rem, 16vw, 15rem);
+}
+.contact__line-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.04em 0;
+}
+.contact__line-inner {
+  display: inline-block;
+}
+
+.contact__email-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: clamp(2.4rem, 5vh, 4rem);
+}
+.contact__email {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.contact__email-text {
+  position: relative;
+  font-size: clamp(1.2rem, 3vw, 2.4rem);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.contact__email-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.06em;
+  width: 100%;
+  height: 1px;
+  background: color-mix(in srgb, var(--ink) 35%, transparent);
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: background 0.3s var(--easing);
+}
+.contact__email:hover .contact__email-text::after {
+  background: var(--copper);
+}
+.contact__email-copy {
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  transition: color 0.3s var(--easing);
+}
+.contact__email.is-copied .contact__email-copy {
+  color: var(--copper);
+  animation: copied-pop 0.4s var(--easing);
+}
+@keyframes copied-pop {
+  0% { transform: translateY(4px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.contact__mailto {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: 50%;
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 0.3s var(--easing), background 0.3s var(--easing);
+  flex: none;
+}
+.contact__mailto:hover {
+  border-color: var(--ink);
+}
+.contact__mailto-arrow {
+  transition: transform 0.4s var(--easing);
+}
+.contact__mailto:hover .contact__mailto-arrow {
+  transform: translate(0.16em, -0.16em);
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem 2.4rem;
+}
+
+/* ================================================================== *
+ *  GLOBAL FOOTER
+ * ================================================================== */
+.site-footer {
+  position: relative;
+  background: transparent;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  margin-top: clamp(4rem, 10vh, 9rem);
+  padding-top: clamp(2.4rem, 5vh, 4rem);
+  overflow: hidden;
+}
+.foot__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--edge);
+}
+.foot__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.foot__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.8rem;
+}
+.foot__totop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-left: auto;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+}
+.foot__totop-arrow {
+  transition: transform 0.4s var(--easing);
+}
+.foot__totop:hover .foot__totop-arrow {
+  transform: translateY(-0.35em);
+}
+.foot__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  margin-top: clamp(1.6rem, 3.5vh, 2.6rem);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+.foot__time {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.foot__copy {
+  margin-left: auto;
+}
+
+.foot__wordmark {
+  margin-top: clamp(2rem, 5vh, 4rem);
+  padding: 0 clamp(10px, 2vw, 30px);
+  display: flex;
+  justify-content: center;
+}
+.foot__wordmark-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0;
+}
+.foot__wordmark-inner {
+  display: block;
+  white-space: nowrap;
+  font-weight: 400;
+  font-size: 15vw;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ================================================================== *
+ *  RESPONSIVE
+ * ================================================================== */
+@media (max-width: 760px) {
+  .contact__line--1 {
+    margin-left: clamp(1rem, 10vw, 5rem);
+  }
+  .foot__top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .foot__totop {
+    margin-left: 0;
+  }
+  .foot__meta {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .foot__copy {
+    margin-left: 0;
+  }
+}

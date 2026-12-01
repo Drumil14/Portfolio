@@ -1,0 +1,388 @@
+/* ================================================================== *
+ *  ABOUT — /about. Calm editorial page over the shared design system
+ *  (warm ivory, near-black Geist, copper accents, global liquid-glass).
+ *  A left-aligned headline, a centre-offset content column, an interactive
+ *  photo collection, compact career / education / tech lists, and an
+ *  oversized closing wordmark. Namespace: .ab-*
+ * ================================================================== */
+
+.about {
+  position: relative;
+  display: block;
+  min-height: 100vh;
+  /* transparent base so the global glass canvas shows through; a barely-there
+     dotted grid sits over it. */
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ink) 9%, transparent) 1px,
+    transparent 1.2px
+  );
+  background-size: 27px 27px;
+  background-position: center top;
+  padding-bottom: clamp(3rem, 7vh, 7rem);
+}
+
+.about__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 var(--edge);
+}
+
+/* ---------- top nav ---------- */
+.ab-header {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(1.4rem, 3vh, 2.4rem) var(--edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.ab-wordmark-sm {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.ab-wordmark-sm span {
+  color: var(--copper);
+}
+
+/* ================================================================== *
+ *  01 — Introduction
+ * ================================================================== */
+.ab-intro {
+  padding: clamp(3rem, 9vh, 8rem) 0 clamp(2rem, 5vh, 4rem);
+}
+.ab-head__eyebrow {
+  display: block;
+  font-size: clamp(0.64rem, 0.8vw, 0.8rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: clamp(1.4rem, 3vh, 2.4rem);
+}
+.ab-head {
+  margin: 0;
+  max-width: 68%;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 5vw, 4.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.ab-head__mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0;
+}
+.ab-head__inner {
+  display: block;
+}
+
+/* centre-offset content column (bio, career, education, tech) */
+.ab-col {
+  max-width: 33rem;
+  margin-left: 38%;
+}
+.ab-bio {
+  margin-top: clamp(2.6rem, 6vh, 5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+.ab-bio p {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.1vw, 1.1rem);
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+
+/* ================================================================== *
+ *  03 — Photo collection
+ * ================================================================== */
+.ab-canvas {
+  position: relative;
+  width: min(880px, 94%);
+  margin: clamp(4rem, 11vh, 10rem) auto clamp(3rem, 7vh, 6rem);
+  aspect-ratio: 16 / 10;
+}
+.ab-ph {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+.ab-ph__parallax,
+.ab-ph__lift {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+.ab-ph__card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: clamp(6px, 0.8vw, 10px);
+  background: #fcfcfa;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: 0 20px 34px -18px rgba(22, 20, 16, 0.38), 0 3px 9px rgba(22, 20, 16, 0.12);
+  cursor: pointer;
+}
+.ab-ph__fill {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(150deg, #e9e7e1 0%, #d7d4cc 100%);
+  overflow: hidden;
+}
+.ab-ph__label {
+  padding: 0.5rem 0.6rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+/* stickers — no white border, just a rounded chip */
+.ab-ph--sticker .ab-ph__card {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.ab-sticker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 24%;
+  background: #f5f3ed;
+  color: var(--ink);
+  font-size: clamp(0.8rem, 1.4vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 14px 24px -14px rgba(22, 20, 16, 0.4), 0 2px 6px rgba(22, 20, 16, 0.14);
+}
+.ab-sticker--dark {
+  background: #1c1b17;
+  color: #f4f2ec;
+}
+/* dim the rest while one photo is expanded */
+.ab-canvas--expanded .ab-ph:not(.ab-ph--open) {
+  opacity: 0.22;
+  transition: opacity 0.5s var(--easing);
+}
+.ab-canvas__hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2.2rem;
+  margin: 0;
+  text-align: center;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 34%, transparent);
+}
+
+/* ================================================================== *
+ *  04 / 05 / 06 — Career · Education · Tech stack
+ * ================================================================== */
+.ab-block {
+  margin-top: clamp(3rem, 8vh, 6.5rem);
+}
+.ab-block__title {
+  margin: 0 0 1.8rem;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.ab-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ab-list__row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 1rem;
+  padding: 1.05rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.ab-list__row:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.ab-list__logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  overflow: hidden;
+  flex: none;
+  margin-top: 0.1rem;
+}
+.ab-list__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ab-list__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.ab-list__org {
+  font-size: 1rem;
+  color: var(--ink);
+}
+.ab-list__pos {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.ab-list__dates {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  text-align: right;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ab-list__meta {
+  font-size: 0.74rem;
+  color: var(--copper);
+}
+
+/* tech stack */
+.ab-tech {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.ab-tech__group {
+  display: grid;
+  gap: 0.6rem;
+}
+.ab-tech__label {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+.ab-tech__items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.3rem;
+}
+.ab-tech__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+.ab-tech__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+  font-size: 0.7em;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* ================================================================== *
+ *  08 — Closing wordmark (prepared for the global contact/footer)
+ * ================================================================== */
+.ab-end {
+  margin-top: clamp(5rem, 14vh, 12rem);
+  padding: 0 clamp(10px, 2vw, 30px);
+  overflow: hidden;
+}
+.ab-wordmark {
+  display: flex;
+  justify-content: center;
+}
+.ab-wordmark__mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0;
+}
+.ab-wordmark__inner {
+  display: block;
+  white-space: nowrap;
+  font-weight: 400;
+  font-size: 16.8vw;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+/* ================================================================== *
+ *  RESPONSIVE
+ * ================================================================== */
+@media (max-width: 1023px) {
+  .ab-head {
+    max-width: 92%;
+  }
+  .ab-col {
+    margin-left: 22%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .ab-head {
+    max-width: 100%;
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+  .ab-col {
+    margin-left: 0;
+  }
+  .ab-canvas {
+    width: 100%;
+    aspect-ratio: 1 / 1.05;
+    margin-top: clamp(3rem, 8vh, 6rem);
+  }
+}
+
+@media (max-width: 540px) {
+  .ab-list__row {
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 0.9rem;
+  }
+  .ab-list__dates {
+    grid-column: 2;
+    align-items: flex-start;
+    text-align: left;
+    margin-top: 0.3rem;
+  }
+}
+
+/* Reduced motion: keep photos calm (no lift/parallax spring), wordmark steady */
+@media (prefers-reduced-motion: reduce) {
+  .ab-canvas__hint {
+    display: none;
+  }
+}

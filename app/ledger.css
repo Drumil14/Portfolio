@@ -1,0 +1,588 @@
+/* ================================================================== *
+ *  CASE STUDY — Ledger. An Apple-style immersive mobile showcase.
+ *  Reuses the portfolio design system (ivory, near-black, Geist, copper,
+ *  thin rules) and adds a portrait-device vocabulary: a minimal phone
+ *  frame, an anchored sticky stage with crossfading screens, an
+ *  interactive spending donut and a mobile architecture map. Namespace: .lg-*
+ * ================================================================== */
+
+/* ---------- Portrait phone frame (reusable) ---------- */
+.lg-phone {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 19.5;
+  border-radius: clamp(1.6rem, 2.4vw, 2.6rem);
+  background: #15140f;
+  padding: clamp(0.35rem, 0.6vw, 0.6rem);
+  box-shadow: 0 34px 70px -34px rgba(20, 18, 14, 0.45), 0 2px 10px rgba(20, 18, 14, 0.1);
+}
+.lg-phone__notch {
+  position: absolute;
+  top: clamp(0.65rem, 1vw, 1rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30%;
+  height: clamp(0.45rem, 0.75vw, 0.65rem);
+  border-radius: 999px;
+  background: #15140f;
+  z-index: 2;
+}
+.lg-phone__screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(1.25rem, 2vw, 2.1rem);
+  overflow: hidden;
+  background: #e7e5df;
+}
+.lg-phone__ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2.4rem, 3.4vw, 3.2rem) clamp(1rem, 1.6vw, 1.5rem) clamp(1.2rem, 1.8vw, 1.6rem);
+  background: linear-gradient(160deg, #eceae4 0%, #e2e0d9 100%);
+}
+.lg-phone__ph-label {
+  font-size: clamp(0.92rem, 1.3vw, 1.2rem);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: color-mix(in srgb, var(--ink) 36%, transparent);
+}
+.lg-phone__ph-tag {
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 32%, transparent);
+}
+.lg-phone__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ================================================================== *
+ *  OPENING — portrait-forward
+ * ================================================================== */
+.lg-open {
+  grid-template-columns: minmax(0, 44%) minmax(0, 56%);
+}
+.lg-open__showcase {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 2.2rem);
+}
+.lg-open__phone {
+  width: min(46%, 232px);
+}
+.lg-open__phone--0 {
+  transform: translateY(5%);
+}
+.lg-open__phone--1 {
+  transform: translateY(-5%);
+}
+
+/* ================================================================== *
+ *  THE IDEA
+ * ================================================================== */
+.lg-statement {
+  margin: 0 0 2.4rem;
+}
+.lg-idea__lead {
+  max-width: 34ch;
+}
+.lg-principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.6rem, 3vw, 3.2rem);
+  margin-top: 3.2rem;
+}
+.lg-principle__num {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--copper);
+  margin-bottom: 1rem;
+}
+.lg-principle__title {
+  margin: 0 0 0.7rem;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+.lg-principle__body {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+/* ================================================================== *
+ *  THE EXPERIENCE — anchored mobile showcase (signature)
+ * ================================================================== */
+.lg-showcase {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  max-width: var(--cs-max);
+  margin: 1.5rem auto 0;
+  padding: 0 var(--edge);
+  align-items: start;
+}
+.lg-showcase__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 2vw, 2.2rem);
+}
+.lg-stage__screens {
+  position: relative;
+  width: min(66%, 300px);
+  aspect-ratio: 9 / 19.5;
+}
+.lg-screen {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(16px) scale(0.975);
+  transition: opacity 0.6s var(--easing), transform 0.6s var(--easing);
+  pointer-events: none;
+}
+.lg-screen--active {
+  opacity: 1;
+  transform: none;
+}
+.lg-screen .lg-phone {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+.lg-progress {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.lg-progress__step {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  opacity: 0.4;
+  transition: opacity 0.4s var(--easing);
+}
+.lg-progress__step--active {
+  opacity: 1;
+}
+.lg-progress__index {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.lg-progress__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+  transition: background 0.4s var(--easing), box-shadow 0.4s var(--easing);
+}
+.lg-progress__step--active .lg-progress__dot {
+  background: var(--copper);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--copper) 16%, transparent);
+}
+.lg-feature {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0.38;
+  transition: opacity 0.5s var(--easing);
+}
+.lg-feature--active {
+  opacity: 1;
+}
+.lg-feature__index {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--copper);
+  font-variant-numeric: tabular-nums;
+}
+.lg-feature__name {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.lg-feature__title {
+  margin: 1rem 0 1.1rem;
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  color: var(--ink);
+}
+.lg-feature__blurb {
+  margin: 0 0 1.5rem;
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.2vw, 1.12rem);
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+.lg-feature__highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.lg-feature__highlight {
+  position: relative;
+  padding-left: 1.4rem;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.lg-feature__highlight::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--copper);
+}
+.lg-feature__phone {
+  display: none;
+  margin-top: 2rem;
+  width: min(62%, 240px);
+}
+
+/* ================================================================== *
+ *  VISUALIZE SPEND — interactive donut
+ * ================================================================== */
+.lg-viz {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: center;
+  margin-top: 2.6rem;
+}
+.lg-viz__chart {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+}
+.lg-viz__ring {
+  width: 100%;
+  height: 100%;
+}
+.lg-viz__seg {
+  cursor: pointer;
+  opacity: 0.42;
+  transition: opacity 0.4s var(--easing), stroke-width 0.4s var(--easing);
+}
+.lg-viz__seg:hover {
+  opacity: 0.8;
+}
+.lg-viz__seg--active {
+  opacity: 1;
+}
+.lg-viz__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.lg-viz__center-total {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.lg-viz__center-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.lg-viz__legend {
+  list-style: none;
+  margin: 0 0 1.4rem;
+  padding: 0;
+}
+.lg-viz__row {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.7rem 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink-soft);
+  transition: color 0.3s var(--easing);
+}
+.lg-viz__row:hover,
+.lg-viz__row--active {
+  color: var(--ink);
+}
+.lg-viz__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.lg-viz__row-label {
+  font-size: 0.92rem;
+}
+.lg-viz__row-amt {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.lg-viz__row-pct {
+  font-size: 0.8rem;
+  color: var(--copper);
+  font-variant-numeric: tabular-nums;
+  min-width: 2.6em;
+  text-align: right;
+}
+.lg-viz__detail {
+  min-height: 72px;
+}
+.lg-viz__detail-label {
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+.lg-viz__detail-note {
+  margin: 0.5rem 0 0;
+  max-width: 46ch;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.lg-viz__data-label {
+  margin: 1.4rem 0 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+/* ================================================================== *
+ *  ENGINEERING — mobile architecture map
+ * ================================================================== */
+.lg-arch {
+  margin-top: 2.4rem;
+}
+.lg-arch__map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.58;
+}
+.lg-arch__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.lg-arch__line {
+  stroke: color-mix(in srgb, var(--ink) 16%, transparent);
+  stroke-width: 1;
+  transition: stroke 0.4s var(--easing), stroke-width 0.4s var(--easing);
+}
+.lg-arch__line--active {
+  stroke: var(--copper);
+  stroke-width: 1.6;
+}
+.lg-arch__node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.55em 1.05em;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  background: var(--bg);
+  color: var(--ink-soft);
+  font-size: clamp(0.68rem, 0.9vw, 0.82rem);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.3s var(--easing), border-color 0.3s var(--easing), background 0.3s var(--easing);
+}
+.lg-arch__node:hover {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--ink) 42%, transparent);
+}
+.lg-arch__node--active {
+  color: var(--bg);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.lg-arch__stack {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.lg-arch__detail {
+  margin-top: 2.2rem;
+  max-width: 62ch;
+}
+.lg-arch__detail-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+.lg-arch__detail-body {
+  margin: 0.6rem 0 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+/* ================================================================== *
+ *  ENDING — end of selected work
+ * ================================================================== */
+.lg-end {
+  max-width: var(--cs-max);
+  margin: 0 auto;
+  padding: 17vh var(--edge) 18vh;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  text-align: center;
+}
+.lg-end__eyebrow {
+  display: block;
+  font-size: clamp(2rem, 6.4vw, 5.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.lg-end__sub {
+  margin: 1.8rem auto 3rem;
+  max-width: 48ch;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.lg-end__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.lg-end__back-arrow {
+  transition: transform 0.4s var(--easing);
+}
+.lg-end__back:hover .lg-end__back-arrow {
+  transform: translateX(-0.3em);
+}
+
+/* ================================================================== *
+ *  RESPONSIVE
+ * ================================================================== */
+@media (max-width: 1023px) {
+  .lg-open {
+    grid-template-columns: 1fr;
+  }
+  .lg-open__showcase {
+    justify-content: flex-start;
+    gap: 1.2rem;
+  }
+  .lg-open__phone {
+    width: min(40%, 190px);
+  }
+
+  .lg-principles {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+
+  /* showcase: drop the sticky stage, inline a phone per chapter */
+  .lg-showcase {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .lg-showcase__stage {
+    display: none;
+  }
+  .lg-feature {
+    min-height: auto;
+    padding: 6vh 0;
+    opacity: 1;
+  }
+  .lg-feature__phone {
+    display: block;
+  }
+
+  .lg-viz {
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+  }
+
+  /* architecture: positioned map → stacked selectable list */
+  .lg-arch__map {
+    display: none;
+  }
+  .lg-arch__stack {
+    display: flex;
+  }
+}
+
+@media (max-width: 680px) {
+  .lg-open__phone {
+    width: min(46%, 170px);
+  }
+  .lg-end__eyebrow {
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Reduced motion: present the showcase as a calm stack, no crossfade pin. */
+@media (prefers-reduced-motion: reduce) {
+  .lg-showcase {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .lg-showcase__stage {
+    display: none;
+  }
+  .lg-feature {
+    min-height: auto;
+    padding: 6vh 0;
+    opacity: 1;
+  }
+  .lg-feature__phone {
+    display: block;
+  }
+  .lg-screen {
+    transition: none;
+  }
+}

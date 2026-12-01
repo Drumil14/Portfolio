@@ -22,7 +22,7 @@ export const ANCHOR_WORD = "ENGINEER";
 
 export const NAV_LINKS = [
   { label: "WORK", href: "#work" },
-  { label: "ABOUT", href: "#about" },
+  { label: "ABOUT", href: "/about" },
   { label: "CONTACT", href: "#contact" },
 ] as const;
 

@@ -1,0 +1,615 @@
+/* ================================================================== *
+ *  CASE STUDY — ForgeUI. An interactive engineering laboratory.
+ *  Reuses the portfolio design system (ivory, near-black, copper,
+ *  thin rules) and adds an instrument/bench vocabulary: a monospace
+ *  technical readout, a stage rail, a morphing worktable, a verifier
+ *  panel, and a monorepo package map. Namespaces: .fg-*.
+ * ================================================================== */
+
+.cs--forgeui {
+  --mono: ui-monospace, "SF Mono", "Geist Mono", Menlo, Consolas, monospace;
+  --panel: color-mix(in srgb, var(--ink) 4%, transparent);
+  --hair: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.fg-caption {
+  margin: 1.4rem 0 0;
+  max-width: 64ch;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* ---------- Transform Bench ---------- */
+.fg-bench {
+  margin-top: 2.4rem;
+}
+
+/* stage rail */
+.fg-rail {
+  position: relative;
+  margin-bottom: 1.6rem;
+}
+.fg-rail__track {
+  position: relative;
+  height: 1px;
+  background: var(--hair);
+  margin: 0 0 1rem;
+}
+.fg-rail__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--copper);
+  transform-origin: left;
+  transition: transform 0.5s var(--easing);
+}
+.fg-rail__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.4rem;
+}
+.fg-rail__step {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  width: 100%;
+  padding: 0.1rem 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink-soft);
+  opacity: 0.55;
+  transition: opacity 0.3s var(--easing), color 0.3s var(--easing);
+}
+.fg-rail__step--done {
+  opacity: 0.85;
+}
+.fg-rail__step--active {
+  opacity: 1;
+  color: var(--ink);
+}
+.fg-rail__step:hover {
+  opacity: 1;
+}
+.fg-rail__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+  transition: background 0.3s var(--easing), box-shadow 0.3s var(--easing);
+}
+.fg-rail__step--done .fg-rail__dot,
+.fg-rail__step--active .fg-rail__dot {
+  background: var(--copper);
+}
+.fg-rail__step--active .fg-rail__dot {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--copper) 18%, transparent);
+}
+.fg-rail__index {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+}
+.fg-rail__name {
+  font-size: 0.8rem;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+/* worktable */
+.fg-table {
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg) 40%, transparent);
+  overflow: hidden;
+}
+.fg-table__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--hair);
+  background: var(--panel);
+}
+.fg-table__title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.fg-table__index {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--copper);
+  letter-spacing: 0.04em;
+}
+.fg-table__name {
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.fg-table__tag {
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.fg-table__nav {
+  display: flex;
+  gap: 0.4rem;
+  flex: none;
+}
+.fg-table__arrow {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hair);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.25s var(--easing), opacity 0.25s var(--easing);
+}
+.fg-table__arrow:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+.fg-table__arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.fg-table__surface {
+  padding: clamp(1.1rem, 2.4vw, 2rem);
+  min-height: clamp(260px, 32vh, 360px);
+}
+.fg-table__blurb {
+  margin: 0;
+  padding: 1rem 1.2rem 1.2rem;
+  border-top: 1px solid var(--hair);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 70ch;
+}
+
+/* ---------- Artifact: code ---------- */
+.fg-code {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(0.76rem, 0.95vw, 0.86rem);
+  line-height: 1.7;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+  tab-size: 2;
+}
+.fg-code__line {
+  display: block;
+}
+.fg-code__kw {
+  color: var(--copper);
+}
+.fg-code__str {
+  color: #8a7a4c;
+}
+.fg-code__com {
+  color: color-mix(in srgb, var(--ink) 38%, transparent);
+  font-style: italic;
+}
+.fg-code__tag {
+  color: color-mix(in srgb, var(--ink) 70%, var(--copper));
+}
+.fg-code__type {
+  color: var(--ink);
+  font-weight: 500;
+}
+.fg-code__punct {
+  color: var(--ink-soft);
+}
+
+/* ---------- Artifact: tokens ---------- */
+.fg-tokens {
+  display: grid;
+  gap: 1.5rem;
+}
+.fg-tokens__label {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 0.7rem;
+}
+.fg-tokens__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+.fg-swatch {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0.2rem 0.6rem;
+}
+.fg-swatch__chip {
+  grid-row: span 2;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--hair);
+}
+.fg-swatch__name {
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+.fg-swatch__hex {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+}
+.fg-tokens__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.fg-step {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--ink);
+  border: 1px solid var(--hair);
+  border-radius: 5px;
+  padding: 0.3em 0.6em;
+  min-width: 2.4em;
+  text-align: center;
+}
+
+/* ---------- Artifact: tree ---------- */
+.fg-tree {
+  font-family: var(--mono);
+  font-size: clamp(0.78rem, 1vw, 0.9rem);
+  line-height: 2;
+  color: var(--ink);
+}
+.fg-tree__row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.fg-tree__branch {
+  color: color-mix(in srgb, var(--ink) 35%, transparent);
+}
+.fg-tree__name {
+  color: var(--ink);
+}
+.fg-tree__kind {
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: var(--copper);
+}
+.fg-tree__meta {
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Artifact: classify ---------- */
+.fg-classify {
+  display: grid;
+  gap: 1.6rem;
+}
+.fg-classify__verdict {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid var(--hair);
+}
+.fg-classify__verdict-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.fg-classify__kind {
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.fg-classify__conf {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--copper);
+}
+.fg-classify__signals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.fg-signal {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--mono);
+  font-size: clamp(0.76rem, 0.95vw, 0.86rem);
+  color: var(--ink-soft);
+}
+.fg-signal__mark {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 0.7em;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--ink-soft);
+}
+.fg-signal--on {
+  color: var(--ink);
+}
+.fg-signal--on .fg-signal__mark {
+  background: color-mix(in srgb, var(--copper) 18%, transparent);
+  color: var(--copper);
+}
+
+/* ---------- Artifact: map ---------- */
+.fg-map {
+  display: grid;
+  gap: 0.2rem;
+  font-family: var(--mono);
+  font-size: clamp(0.78rem, 1vw, 0.9rem);
+}
+.fg-map__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.6rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--hair);
+}
+.fg-map__row:last-child {
+  border-bottom: 0;
+}
+.fg-map__from {
+  color: var(--ink-soft);
+}
+.fg-map__arrow {
+  color: var(--copper);
+  text-align: center;
+}
+.fg-map__to {
+  color: var(--ink);
+}
+
+/* ================================================================== *
+ *  THE VERIFIER
+ * ================================================================== */
+.fg-vf {
+  margin-top: 2.2rem;
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bg) 40%, transparent);
+}
+.fg-vf__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--hair);
+  background: var(--panel);
+}
+.fg-vf__tab {
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+  background: var(--bg);
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  padding: 0.4em 0.95em;
+  cursor: pointer;
+  transition: color 0.25s var(--easing), border-color 0.25s var(--easing), background 0.25s var(--easing);
+}
+.fg-vf__tab:hover {
+  color: var(--ink);
+}
+.fg-vf__tab--active {
+  color: var(--bg);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.fg-vf__verdict {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+.fg-vf__verdict--ok {
+  color: var(--ink-soft);
+}
+.fg-vf__verdict--bad {
+  color: var(--copper);
+}
+.fg-vf__checks {
+  list-style: none;
+  margin: 0;
+  padding: 0.6rem 0;
+}
+.fg-vf__check {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  padding: 0.7rem 1.2rem;
+  border-left: 2px solid transparent;
+}
+.fg-vf__check--fail {
+  border-left-color: var(--copper);
+  background: color-mix(in srgb, var(--copper) 5%, transparent);
+}
+.fg-vf__check-label {
+  flex: 1 1 11rem;
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+.fg-vf__check-rendered,
+.fg-vf__check-nearest,
+.fg-vf__check-delta {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+.fg-vf__check-rendered {
+  color: var(--ink);
+}
+.fg-vf__check-sep {
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+}
+.fg-vf__check-nearest {
+  color: var(--ink-soft);
+}
+.fg-vf__check-delta {
+  flex: 0 0 auto;
+  min-width: 8rem;
+  text-align: right;
+  color: var(--ink-soft);
+}
+.fg-vf__check--fail .fg-vf__check-delta {
+  color: var(--copper);
+}
+.fg-vf__check-mark {
+  width: 1.4em;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.fg-vf__check--fail .fg-vf__check-mark {
+  color: var(--copper);
+}
+.fg-vf__caption {
+  margin: 0;
+  padding: 1rem 1.2rem 0;
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+.fg-vf__budget {
+  margin: 0.5rem 0 0;
+  padding: 0 1.2rem 1.2rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+/* ================================================================== *
+ *  ARCHITECTURE — monorepo package map
+ * ================================================================== */
+.fg-pkgs {
+  margin-top: 2.4rem;
+  display: grid;
+  gap: 1rem;
+}
+.fg-pkgs__tier {
+  display: grid;
+  gap: 1rem;
+}
+.fg-pkgs__tier--0 {
+  grid-template-columns: minmax(0, 1fr);
+}
+.fg-pkgs__tier--1,
+.fg-pkgs__tier--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fg-pkg {
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  padding: 1.1rem 1.2rem;
+  background: color-mix(in srgb, var(--bg) 35%, transparent);
+}
+.fg-pkgs__tier--0 .fg-pkg {
+  background: var(--panel);
+}
+.fg-pkg__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+.fg-pkg__name {
+  font-family: var(--mono);
+  font-size: clamp(0.82rem, 1vw, 0.95rem);
+  color: var(--ink);
+}
+.fg-pkg__dep {
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--copper);
+  white-space: nowrap;
+}
+.fg-pkg__role {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* ---------- stack ---------- */
+.fg-stack {
+  margin-top: 2.6rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+}
+.fg-stack__label {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+.fg-stack__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ================================================================== *
+ *  RESPONSIVE
+ * ================================================================== */
+@media (max-width: 1023px) {
+  .fg-rail__name {
+    display: none;
+  }
+  .fg-rail__step {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 680px) {
+  .fg-pkgs__tier--1,
+  .fg-pkgs__tier--2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fg-vf__check-delta {
+    text-align: left;
+    min-width: 0;
+  }
+  .fg-table__surface {
+    padding: 1.1rem;
+  }
+}

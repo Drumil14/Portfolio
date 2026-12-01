@@ -101,7 +101,7 @@ export const PROJECTS: Project[] = [
     category: "Developer Tools / Design Engineering",
     tech: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Figma API", "Vitest"],
     links: {
-      caseStudy: null,
+      caseStudy: "/work/forgeui",
       live: "https://forge-ui-theta.vercel.app/",
       github: "https://github.com/Drumil14/ForgeUI",
     },
@@ -116,7 +116,7 @@ export const PROJECTS: Project[] = [
       "A personal finance application designed to make spending, budgeting, and financial planning easier to understand.",
     category: "Mobile Engineering / Product Design",
     tech: ["React Native", "Expo", "TypeScript", "Supabase"],
-    links: { caseStudy: null, live: null, github: null },
+    links: { caseStudy: "/work/ledger", live: null, github: "https://github.com/Drumil14/Ledger" },
     route: "/work/ledger",
     media: [],
   },

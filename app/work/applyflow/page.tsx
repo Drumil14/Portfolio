@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ApplyFlowCaseStudy } from "@/components/case-study/ApplyFlowCaseStudy";
+import { SiteFooter } from "@/components/footer/SiteFooter";
 
 export const metadata: Metadata = {
   title: "ApplyFlow — Case Study · Drumil Mistry",
@@ -8,5 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function ApplyFlowCaseStudyPage() {
-  return <ApplyFlowCaseStudy />;
+  return (
+    <>
+      <ApplyFlowCaseStudy />
+      <SiteFooter />
+    </>
+  );
 }
