@@ -1,0 +1,173 @@
+# Media Integration Tracker
+
+Complete inventory of every media placeholder across the homepage, the four
+case studies, and the About page. Check each box as the real asset is dropped
+in and wired up. **All assets are supplied by Drumil — nothing here is
+generated.** We integrate **one project at a time, starting with Orbit.**
+
+Nothing is deployed until the full set is in and reviewed.
+
+---
+
+## Conventions
+
+- **UI screenshots** → WebP (or PNG for crisp text). Export at **2× display size** for retina.
+- **Motion / screen-recordings** → MP4 (H.264, `yuv420p`) + a poster image (WebP/JPG). WebM (VP9) optional. `MediaFrame` / `MobileFrame` / `ProjectMedia` already handle muted-loop-on-active with a poster.
+- **Photos** → WebP or JPG (quality ≈ 82).
+- **Logos** → SVG (preferred) or transparent PNG.
+- **Résumé** → PDF (Letter/A4).
+
+**To activate a placeholder:** set its `MediaRef` `kind` to `image` / `video`
+and add `src` (+ `poster` for video). For Selected Work, push an asset into the
+project's `media[]`. For the résumé, flip `resume.available` to `true`.
+
+### Reuse between Selected Work and case studies
+
+The Selected Work reel cover and the matching case-study hero are **both 16:10**
+and show the same "product overview" shot. Use **one shared asset per project**
+to avoid duplication:
+
+- Store it once at `public/projects/<slug>/cover.*`.
+- Reference it from **both** `lib/work/projects.ts` → `media[0].src` **and** the
+  case study's `heroMedia.src`.
+
+Items that can share an asset are marked **↔ shared** below.
+
+### Status legend
+
+- `[ ]` — awaiting asset
+- `[x]` — asset added **and** wired into the referencing data field
+- Paths use `*` where the extension depends on the chosen format (e.g. `.webp`, `.mp4`).
+
+---
+
+## 1 · Homepage
+
+- [ ] **Selected Work — Orbit cover** ↔ shared with Orbit hero · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/orbit/cover.*` → `lib/work/projects.ts` (Orbit `media[]`)
+- [ ] **Selected Work — ApplyFlow cover** ↔ shared with ApplyFlow hero · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/applyflow/cover.*` → `projects.ts` (ApplyFlow `media[]`)
+- [ ] **Selected Work — ForgeUI cover** ↔ shared with ForgeUI hero · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/forgeui/cover.*` → `projects.ts` (ForgeUI `media[]`)
+- [ ] **Selected Work — Ledger cover** · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/ledger/cover.*` → `projects.ts` (Ledger `media[]`)
+- [ ] **A Little About Me — portrait** · 4:5 · 1000×1250 · WebP/JPG · `public/about/portrait.*` → `lib/aboutMe.ts` (`photo.media`)
+
+> Ledger's Selected Work cover is 16:10 (landscape reel frame), while its case
+> study uses portrait phone screens — so it does not share with the case study.
+> A 16:10 cover is still needed here (a framed/landscape composition of the app).
+
+---
+
+## 2 · Case Study — Orbit
+
+`lib/work/case-studies/orbit.ts`
+
+- [ ] **Hero** (`heroMedia`) ↔ shared with Selected Work cover · 16:10 · 1920×1200 · WebP or MP4+poster · `public/projects/orbit/cover.*`
+- [ ] **Design gallery — Early concepts** (`designExploration.items[0].media`) · 4:3 · 1600×1200 · WebP/PNG · `public/projects/orbit/design/concepts.*`
+- [ ] **Design gallery — Wireframes** (`items[1]`) · 4:3 · 1600×1200 · WebP/PNG · `public/projects/orbit/design/wireframes.*`
+- [ ] **Design gallery — Navigation patterns** (`items[2]`) · 4:3 · 1600×1200 · WebP/PNG · `public/projects/orbit/design/navigation.*`
+- [ ] **Design gallery — Typography & hierarchy** (`items[3]`) · 4:3 · 1600×1200 · WebP/PNG · `public/projects/orbit/design/type.*`
+- [ ] **Design gallery — Colour system** (`items[4]`) · 4:3 · 1600×1200 · WebP/PNG · `public/projects/orbit/design/color.*`
+- [ ] **Design gallery — Component designs** (`items[5]`) · 4:3 · 1600×1200 · WebP/PNG · `public/projects/orbit/design/components.*`
+
+> The Orbit design gallery is currently flagged `provisional: true` in the UI
+> (no repo/design files existed at authoring). When real artifacts arrive, add
+> them and drop the provisional flag; otherwise leave it honest.
+
+---
+
+## 3 · Case Study — ApplyFlow
+
+`lib/work/case-studies/applyflow.ts`
+
+- [ ] **Hero** (`heroMedia`) ↔ shared with Selected Work cover · 16:10 · 1920×1200 · WebP or MP4+poster · `public/projects/applyflow/cover.*`
+- [ ] **Workflow — Analyze / Analyzer** (`journey.stages[0].media`) · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/applyflow/workflow/analyze.*`
+- [ ] **Workflow — Organize / Application record** (`stages[1]`) · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/applyflow/workflow/organize.*`
+- [ ] **Workflow — Track / Kanban board** (`stages[2]`) · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/applyflow/workflow/track.*`
+- [ ] **Workflow — Reflect / Activity & insights** (`stages[3]`) · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/applyflow/workflow/reflect.*`
+
+---
+
+## 4 · Case Study — ForgeUI
+
+`lib/work/case-studies/forgeui.ts`
+
+- [ ] **Hero** (`heroMedia`) ↔ shared with Selected Work cover · 16:10 · 1920×1200 · WebP or MP4+poster · `public/projects/forgeui/cover.*`
+
+> ForgeUI's Transform Bench and Verifier render synthetic artifacts
+> (code / tokens / layer trees) in-component — **no media files needed there.**
+
+---
+
+## 5 · Case Study — Ledger
+
+`lib/work/case-studies/ledger.ts` — portrait phone screens (9:19.5, e.g. a real
+iPhone capture at 1170×2532). Screen recordings (MP4) auto-play only when the
+feature is active.
+
+- [ ] **Hero screen — Home** (`heroScreens[0]`) · 9:19.5 · 1170×2532 · PNG/WebP or MP4+poster · `public/projects/ledger/screens/home.*`
+- [ ] **Hero screen — Insights** (`heroScreens[1]`) · 9:19.5 · 1170×2532 · PNG/WebP or MP4+poster · `public/projects/ledger/screens/insights.*`
+- [ ] **Feature — Financial overview** (`experience.features[0].screen`) · 9:19.5 · 1170×2532 · PNG/WebP or MP4+poster · `public/projects/ledger/screens/overview.*`
+- [ ] **Feature — Transaction management** (`features[1]`) · 9:19.5 · 1170×2532 · PNG/WebP or MP4+poster · `public/projects/ledger/screens/transactions.*`
+- [ ] **Feature — Spending insights** (`features[2]`) · 9:19.5 · 1170×2532 · PNG/WebP or MP4+poster · `public/projects/ledger/screens/categories.*`
+- [ ] **Feature — Budget planning** (`features[3]`) · 9:19.5 · 1170×2532 · PNG/WebP or MP4+poster · `public/projects/ledger/screens/budget.*`
+
+> The Home / overview screens may overlap — reuse one capture across
+> `heroScreens[0]` and `features[0]` if they show the same screen.
+
+---
+
+## 6 · About Page
+
+### Photo collection
+
+`lib/about/photos.ts` — set `media` per item. Overlapping personal cluster;
+each has its own aspect ratio (`ar`).
+
+- [ ] **`hiking` — "Trail"** · 1.45:1 landscape · 1600×1100 · WebP/JPG · `public/about/photos/hiking.*`
+- [ ] **`sand` — "Coast"** · 0.72:1 portrait · 1080×1500 · WebP/JPG · `public/about/photos/sand.*`
+- [ ] **`selfie` — "Me"** · 0.78:1 portrait · 1080×1385 · WebP/JPG · `public/about/photos/selfie.*`
+- [ ] **`central` — "Summit"** (largest, centre) · 1.5:1 landscape · 1800×1200 · WebP/JPG · `public/about/photos/central.*`
+- [ ] **`dog` — "Good boy"** · 0.82:1 · 1080×1317 · WebP/JPG · `public/about/photos/dog.*`
+- [ ] **`shades` — "Portrait"** · 0.74:1 portrait · 1080×1460 · WebP/JPG · `public/about/photos/shades.*`
+
+> The 3 stickers (`st-deploy`, `st-mark`, `st-cam`) are decorative glyphs —
+> **no media required.**
+
+### Career / Education logos
+
+`lib/about/aboutContent.ts` — set `logo` per `Role` (currently a first-letter
+chip fallback).
+
+- [ ] **JetSweat** · 1:1 · SVG or 400×400 · SVG/transparent PNG · `public/about/logos/jetsweat.*`
+- [ ] **Prodigy Infotech** · 1:1 · SVG or 400×400 · SVG/PNG · `public/about/logos/prodigy.*`
+- [ ] **Code Clause** · 1:1 · SVG or 400×400 · SVG/PNG · `public/about/logos/codeclause.*`
+- [ ] **Rutgers University** · 1:1 · SVG or 400×400 · SVG/PNG · `public/about/logos/rutgers.*`
+- [ ] **University of Mumbai** · 1:1 · SVG or 400×400 · SVG/PNG · `public/about/logos/mumbai.*`
+
+> The tech-stack icons are intentional letter-chips — **optional** to replace
+> with real brand logos later; not blocking.
+
+### Résumé
+
+- [ ] **Résumé download** · PDF (Letter/A4) · `public/drumil-mistry-resume.pdf` → `lib/contact.ts` (flip `resume.available: true`)
+
+---
+
+## Non-media follow-ups (resolve during integration)
+
+- [ ] **LinkedIn URL** — `lib/contact.ts` `LINKEDIN_URL` is a best-guess; confirm the exact profile URL.
+- [ ] **Ledger live demo URL** — `lib/work/case-studies/ledger.ts` `meta.links.live` is `null`; add it once available so the live link renders.
+
+---
+
+## Totals
+
+| Area | Placeholders |
+| --- | --- |
+| Homepage | 5 |
+| Orbit | 7 (hero shared with cover) |
+| ApplyFlow | 5 (hero shared with cover) |
+| ForgeUI | 1 (hero shared with cover) |
+| Ledger | 6 |
+| About | 12 (6 photos + 5 logos + résumé) |
+
+Unique 16:10 assets are reduced by the **↔ shared** reuse between each
+project's Selected Work cover and its case-study hero.
