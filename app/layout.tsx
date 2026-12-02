@@ -10,6 +10,7 @@ import "./forgeui.css";
 import "./ledger.css";
 import "./about.css";
 import "./capabilities.css";
+import "./about-me.css";
 import "./contact.css";
 import { MotionProvider } from "@/components/hero/MotionContext";
 import { GlobalGlass } from "@/components/glass/GlobalGlass";

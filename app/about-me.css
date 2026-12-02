@@ -1,0 +1,126 @@
+/* ================================================================== *
+ *  A LITTLE ABOUT ME — compact personal homepage section (between
+ *  "What I Do" and Contact). Shared design system: warm ivory,
+ *  near-black Geist, copper accent, thin rules, global glass.
+ *  Namespace: .alm  (reuses .c-link from contact.css for the link)
+ * ================================================================== */
+
+.alm {
+  position: relative;
+  background: transparent;
+  padding: clamp(5rem, 14vh, 11rem) 0;
+}
+.alm__inner {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--edge);
+  display: grid;
+  grid-template-columns: 0.82fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+
+/* ---------- portrait (left) ---------- */
+.alm__photo {
+  width: 100%;
+}
+.alm__photo-frame {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  box-shadow: 0 26px 60px -40px rgba(20, 18, 14, 0.4);
+}
+/* The media is overscaled past the frame on every side so the cursor and
+   scroll parallax can drift without ever revealing an edge. */
+.alm__photo-media {
+  position: absolute;
+  inset: -9% -7%;
+}
+.alm__photo-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--beige) 55%, var(--bg)) 0%,
+    color-mix(in srgb, var(--champagne) 40%, var(--bg)) 100%
+  );
+}
+.alm__photo-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.alm__photo-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 38%, transparent);
+}
+
+/* ---------- text (right) ---------- */
+.alm__eyebrow {
+  display: inline-block;
+  font-size: clamp(0.64rem, 0.8vw, 0.8rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: clamp(1.4rem, 3.4vh, 2.6rem);
+}
+.alm__stmt {
+  margin: 0 0 clamp(1.8rem, 4vh, 3rem);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.alm__stmt-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0;
+}
+.alm__stmt-line {
+  display: block;
+  white-space: nowrap;
+}
+/* The second line sits slightly inset — a quiet echo of the hero / contact
+   asymmetric composition. */
+.alm__stmt-mask:nth-child(2) .alm__stmt-line {
+  padding-left: clamp(0.8rem, 4vw, 3rem);
+}
+.alm__intro {
+  margin: 0 0 clamp(2rem, 4.5vh, 3.2rem);
+  max-width: var(--read-max);
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.alm__link {
+  font-size: 1rem;
+}
+
+/* ================================================================== *
+ *  RESPONSIVE — stack to a single column; portrait leads.
+ * ================================================================== */
+@media (max-width: 900px) {
+  .alm__inner {
+    grid-template-columns: 1fr;
+    gap: clamp(2.2rem, 6vh, 3.4rem);
+  }
+  .alm__photo-frame {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+  .alm__text {
+    text-align: left;
+  }
+}
