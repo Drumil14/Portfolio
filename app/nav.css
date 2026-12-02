@@ -1,0 +1,9 @@
+/* ================================================================== *
+ *  GLOBAL NAV — the single top navigation shared by the About page and
+ *  every case study. It reuses the homepage nav layout/type (`.hero__top`,
+ *  `.wordmark`, `.nav`, `.motion-toggle`); this file only lifts it above
+ *  page content. The homepage keeps its own (identical) hero nav.
+ * ================================================================== */
+.global-nav {
+  z-index: 50;
+}

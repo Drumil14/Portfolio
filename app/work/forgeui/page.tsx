@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ForgeUiCaseStudy } from "@/components/case-study/ForgeUiCaseStudy";
+import { GlobalNav } from "@/components/nav/GlobalNav";
 import { SiteFooter } from "@/components/footer/SiteFooter";
 
 export const metadata: Metadata = {
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 export default function ForgeUiCaseStudyPage() {
   return (
     <>
+      <GlobalNav />
       <ForgeUiCaseStudy />
       <SiteFooter />
     </>

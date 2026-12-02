@@ -69,7 +69,7 @@
   padding: clamp(6rem, 18vh, 15rem) 0 clamp(4rem, 10vh, 9rem);
 }
 .contact__inner {
-  max-width: 1180px;
+  max-width: var(--page-max);
   margin: 0 auto;
   padding: 0 var(--edge);
 }
@@ -210,13 +210,16 @@
 .site-footer {
   position: relative;
   background: transparent;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
-  margin-top: clamp(4rem, 10vh, 9rem);
+  border-top: 1px solid var(--rule);
+  /* The preceding section (contact / case-study ending / about) carries its own
+     generous bottom padding, so the footer adds no extra top margin — it
+     connects naturally without a large empty band. */
+  margin-top: 0;
   padding-top: clamp(2.4rem, 5vh, 4rem);
   overflow: hidden;
 }
 .foot__inner {
-  max-width: 1180px;
+  max-width: var(--page-max);
   margin: 0 auto;
   padding: 0 var(--edge);
 }

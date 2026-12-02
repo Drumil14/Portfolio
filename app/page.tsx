@@ -1,5 +1,6 @@
 import { Hero } from "@/components/hero/Hero";
 import { SelectedWork } from "@/components/work/SelectedWork";
+import { WhatIDo } from "@/components/capabilities/WhatIDo";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { ContactHashScroll } from "@/components/contact/ContactHashScroll";
 import { SiteFooter } from "@/components/footer/SiteFooter";
@@ -12,6 +13,7 @@ export default function Home() {
       <ContactHashScroll />
       <Hero />
       <SelectedWork />
+      <WhatIDo />
       <ContactSection />
       {/* Contact section already carries the prominent links, so the footer
           drops its link row here to avoid repeating them. */}

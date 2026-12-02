@@ -6,7 +6,6 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ABOUT, CAREER, EDUCATION, TECH_STACK, type Role } from "@/lib/about/aboutContent";
 import { useMotion } from "@/components/hero/MotionContext";
-import { AboutNav } from "./AboutNav";
 import { PhotoCollection } from "./PhotoCollection";
 
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
@@ -49,8 +48,7 @@ export function AboutPage() {
         return;
       }
       const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-      tl.from(".ab-header", { opacity: 0, y: -10, duration: 0.8 })
-        .from(".ab-head__eyebrow", { opacity: 0, y: 12, duration: 0.6 }, 0.1)
+      tl.from(".ab-head__eyebrow", { opacity: 0, y: 12, duration: 0.6 }, 0.1)
         .from(".ab-head__inner", { yPercent: 115, duration: 1.05 }, 0.15)
         .from(".ab-bio p", { opacity: 0, y: 16, duration: 0.8, stagger: 0.12 }, 0.5);
 
@@ -67,8 +65,6 @@ export function AboutPage() {
 
   return (
     <article className="about" ref={rootRef}>
-      <AboutNav />
-
       <div className="about__inner">
         {/* 01 — Introduction */}
         <section className="ab-intro">

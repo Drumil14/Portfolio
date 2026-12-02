@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ApplyFlowCaseStudy } from "@/components/case-study/ApplyFlowCaseStudy";
+import { GlobalNav } from "@/components/nav/GlobalNav";
 import { SiteFooter } from "@/components/footer/SiteFooter";
 
 export const metadata: Metadata = {
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 export default function ApplyFlowCaseStudyPage() {
   return (
     <>
+      <GlobalNav />
       <ApplyFlowCaseStudy />
       <SiteFooter />
     </>

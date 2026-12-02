@@ -23,37 +23,17 @@
 }
 
 .about__inner {
-  max-width: 1180px;
+  max-width: var(--page-max);
   margin: 0 auto;
   padding: 0 var(--edge);
 }
 
-/* ---------- top nav ---------- */
-.ab-header {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: clamp(1.4rem, 3vh, 2.4rem) var(--edge);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-.ab-wordmark-sm {
-  font-size: 0.95rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--ink);
-  text-decoration: none;
-}
-.ab-wordmark-sm span {
-  color: var(--copper);
-}
-
 /* ================================================================== *
  *  01 — Introduction
+ *  (global nav is a separate top-level component; clear it with top padding)
  * ================================================================== */
 .ab-intro {
-  padding: clamp(3rem, 9vh, 8rem) 0 clamp(2rem, 5vh, 4rem);
+  padding: clamp(7rem, 16vh, 12rem) 0 clamp(2rem, 5vh, 4rem);
 }
 .ab-head__eyebrow {
   display: block;
@@ -65,7 +45,7 @@
 }
 .ab-head {
   margin: 0;
-  max-width: 68%;
+  max-width: 90%;
   font-weight: 400;
   font-size: clamp(2.1rem, 5vw, 4.6rem);
   line-height: 1.06;
@@ -81,10 +61,10 @@
   display: block;
 }
 
-/* centre-offset content column (bio, career, education, tech) */
+/* one consistent, centred content column (bio, career, education, tech) */
 .ab-col {
-  max-width: 33rem;
-  margin-left: 38%;
+  max-width: var(--read-max);
+  margin-inline: auto;
 }
 .ab-bio {
   margin-top: clamp(2.6rem, 6vh, 5rem);
@@ -344,11 +324,7 @@
  * ================================================================== */
 @media (max-width: 1023px) {
   .ab-head {
-    max-width: 92%;
-  }
-  .ab-col {
-    margin-left: 22%;
-    max-width: none;
+    max-width: 100%;
   }
 }
 
@@ -356,9 +332,6 @@
   .ab-head {
     max-width: 100%;
     font-size: clamp(2rem, 8vw, 3rem);
-  }
-  .ab-col {
-    margin-left: 0;
   }
   .ab-canvas {
     width: 100%;

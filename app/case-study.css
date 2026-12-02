@@ -9,7 +9,7 @@
   display: block;
   background: transparent; /* global glass backdrop shows through */
   padding-bottom: 0;
-  --cs-max: 1180px;
+  --cs-max: var(--page-max);
 }
 
 .cs-body {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LedgerCaseStudy } from "@/components/case-study/LedgerCaseStudy";
+import { GlobalNav } from "@/components/nav/GlobalNav";
 import { SiteFooter } from "@/components/footer/SiteFooter";
 
 export const metadata: Metadata = {
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 export default function LedgerCaseStudyPage() {
   return (
     <>
+      <GlobalNav />
       <LedgerCaseStudy />
       <SiteFooter />
     </>
