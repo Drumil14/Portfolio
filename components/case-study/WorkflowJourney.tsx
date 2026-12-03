@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { JourneyStage } from "@/lib/work/case-studies/applyflow";
+import type { GalleryItem } from "@/lib/work/case-studies/types";
+import { useMotion } from "@/components/hero/MotionContext";
 import { MediaFrame } from "./MediaFrame";
+import { GalleryLightbox } from "./GalleryLightbox";
 
 /**
  * ApplyFlow's signature interaction: a scroll-driven workflow journey.
@@ -15,9 +18,19 @@ import { MediaFrame } from "./MediaFrame";
  */
 
 export function WorkflowJourney({ stages }: { stages: JourneyStage[] }) {
+  const { motionEnabled, reducedMotion } = useMotion();
   const [active, setActive] = useState(0);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const activeRef = useRef(0);
   const panelRefs = useRef<(HTMLElement | null)[]>([]);
+
+  // Map stages to lightbox items so each stage visual can be inspected full-res.
+  const lbItems: GalleryItem[] = stages.map((s) => ({
+    id: s.id,
+    title: s.name,
+    annotation: s.oneLiner,
+    media: s.media,
+  }));
 
   useEffect(() => {
     const io = new IntersectionObserver(
@@ -98,11 +111,29 @@ export function WorkflowJourney({ stages }: { stages: JourneyStage[] }) {
               )}
             </div>
             <div className="wj__panel-visual">
-              <MediaFrame media={s.media} active={active === i} />
+              <button
+                type="button"
+                className="wj__frame"
+                onClick={() => setOpenIndex(i)}
+                aria-label={`View ${s.name} full screen`}
+              >
+                <MediaFrame media={s.media} active={active === i} />
+                <span className="wj__zoom" aria-hidden="true">⤢</span>
+              </button>
             </div>
           </article>
         ))}
       </div>
+
+      {openIndex !== null && (
+        <GalleryLightbox
+          items={lbItems}
+          index={openIndex}
+          onClose={() => setOpenIndex(null)}
+          onIndex={setOpenIndex}
+          animate={motionEnabled && !reducedMotion}
+        />
+      )}
     </div>
   );
 }

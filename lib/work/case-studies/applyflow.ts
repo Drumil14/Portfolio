@@ -84,7 +84,14 @@ export const APPLYFLOW: ApplyFlowCaseStudy = {
     { id: "engineering", index: "03", label: "Under the Hood" },
   ],
 
-  heroMedia: { kind: "placeholder", label: "ApplyFlow — dashboard", aspect: "16 / 10" },
+  heroMedia: {
+    kind: "video",
+    src: "/projects/applyflow/hero.mp4",
+    poster: "/projects/applyflow/hero-poster.webp",
+    label: "ApplyFlow — product walkthrough",
+    alt: "ApplyFlow walkthrough: overview, analyzer, applications, and board",
+    aspect: "16 / 10",
+  },
 
   overview: {
     lead: "Most job-search tools return a vague match percentage. ApplyFlow shows its work.",
@@ -107,7 +114,12 @@ export const APPLYFLOW: ApplyFlowCaseStudy = {
           { label: "Deterministic", items: ["Matched skills", "Missing skills", "Seniority"] },
           { label: "From Claude", items: ["Strengths", "Gaps", "Résumé tips", "Interview topics"] },
         ],
-        media: { kind: "placeholder", label: "Analyzer", aspect: "16 / 10" },
+        media: {
+          kind: "image",
+          src: "/projects/applyflow/workflow/analyze.webp",
+          alt: "Analyzer result — 88% match with required skills and résumé suggestions",
+          aspect: "16 / 10",
+        },
       },
       {
         id: "organize",
@@ -115,7 +127,12 @@ export const APPLYFLOW: ApplyFlowCaseStudy = {
         name: "Organize",
         oneLiner: "The role becomes an application.",
         body: "The analyzed role is saved as a structured record — company, role, status, priority, salary range, deadline, recruiter — and linked to the exact résumé version it was matched against, so the context never drifts.",
-        media: { kind: "placeholder", label: "Application record", aspect: "16 / 10" },
+        media: {
+          kind: "image",
+          src: "/projects/applyflow/workflow/organize.webp",
+          alt: "Applications list — roles, status, deadlines, and compensation",
+          aspect: "16 / 10",
+        },
       },
       {
         id: "track",
@@ -123,7 +140,12 @@ export const APPLYFLOW: ApplyFlowCaseStudy = {
         name: "Track",
         oneLiner: "Move it across the board.",
         body: "A drag-and-drop Kanban board moves applications through their stages. Status lives on the record itself, so the board and the list are two views of one source of truth rather than two copies to reconcile.",
-        media: { kind: "placeholder", label: "Kanban board", aspect: "16 / 10" },
+        media: {
+          kind: "image",
+          src: "/projects/applyflow/workflow/track.webp",
+          alt: "Kanban board — applications across Applied, OA, Interview, Final round, Offer, Rejected",
+          aspect: "16 / 10",
+        },
       },
       {
         id: "reflect",
@@ -131,7 +153,12 @@ export const APPLYFLOW: ApplyFlowCaseStudy = {
         name: "Reflect",
         oneLiner: "See the search, not just the jobs.",
         body: "An activity log and a weekly chart turn individual applications into momentum you can read — where the search is active, and where it is quietly stalling.",
-        media: { kind: "placeholder", label: "Activity & insights", aspect: "16 / 10" },
+        media: {
+          kind: "image",
+          src: "/projects/applyflow/workflow/reflect.webp",
+          alt: "Overview dashboard — pipeline, conversion, deadlines, and activity",
+          aspect: "16 / 10",
+        },
       },
     ],
   },

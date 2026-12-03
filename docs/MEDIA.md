@@ -44,7 +44,7 @@ Items that can share an asset are marked **↔ shared** below.
 ## 1 · Homepage
 
 - [x] **Selected Work — Orbit cover** · 16:10 · 1600×1000 · MP4 (H.264) + WebP poster · `public/projects/orbit/cover.mp4` + `cover-poster.webp` → `lib/work/projects.ts` (Orbit `media[]`). Genuine 13.2 s dashboard capture (muted loop). _Not shared with the hero_ — Orbit uses a short cover loop and a separate, longer hero walkthrough (see Orbit note below).
-- [ ] **Selected Work — ApplyFlow cover** ↔ shared with ApplyFlow hero · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/applyflow/cover.*` → `projects.ts` (ApplyFlow `media[]`)
+- [x] **Selected Work — ApplyFlow cover** · 16:10 · 1600×1000 · MP4 (H.264) + WebP poster · `public/projects/applyflow/cover.mp4` + `cover-poster.webp` → `projects.ts` (ApplyFlow `media[]`). 11.3 s overview-dashboard loop. _Not shared with hero_ (distinct cover loop + longer hero walkthrough, as with Orbit).
 - [ ] **Selected Work — ForgeUI cover** ↔ shared with ForgeUI hero · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/forgeui/cover.*` → `projects.ts` (ForgeUI `media[]`)
 - [ ] **Selected Work — Ledger cover** · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/ledger/cover.*` → `projects.ts` (Ledger `media[]`)
 - [ ] **A Little About Me — portrait** · 4:5 · 1000×1250 · WebP/JPG · `public/about/portrait.*` → `lib/aboutMe.ts` (`photo.media`)
@@ -71,15 +71,19 @@ All assets are genuine captures of the live Orbit demo (see `Orbit_Media_Capture
 
 ---
 
-## 3 · Case Study — ApplyFlow
+## 3 · Case Study — ApplyFlow  ✅ complete
 
-`lib/work/case-studies/applyflow.ts`
+`lib/work/case-studies/applyflow.ts`. Genuine captures of the live demo (dark
+theme; demo workspace served to anonymous visitors). See `ApplyFlow_Media.zip`
++ its `CAPTURE_REPORT.md`. Opening migrated to the masthead (dominant hero);
+the Analyze → Organize → Track → Reflect journey is preserved with enlarged,
+clickable visuals; the AI pipeline diagram is unchanged.
 
-- [ ] **Hero** (`heroMedia`) ↔ shared with Selected Work cover · 16:10 · 1920×1200 · WebP or MP4+poster · `public/projects/applyflow/cover.*`
-- [ ] **Workflow — Analyze / Analyzer** (`journey.stages[0].media`) · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/applyflow/workflow/analyze.*`
-- [ ] **Workflow — Organize / Application record** (`stages[1]`) · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/applyflow/workflow/organize.*`
-- [ ] **Workflow — Track / Kanban board** (`stages[2]`) · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/applyflow/workflow/track.*`
-- [ ] **Workflow — Reflect / Activity & insights** (`stages[3]`) · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/applyflow/workflow/reflect.*`
+- [x] **Hero** (`heroMedia`) · 16:10 · 1920×1200 · MP4 (H.264) + WebP poster · `public/projects/applyflow/hero.mp4` + `hero-poster.webp`. 23.4 s walkthrough (Overview → Analyzer → Applications → Board → Overview). _Distinct from the cover_ (shorter cover loop + fuller hero), not the shared asset the convention anticipated.
+- [x] **Workflow — Analyze / Analyzer** (`journey.stages[0].media`) · 16:10 · 1600×1000 · WebP · `workflow/analyze.webp` — saved 88% result (required skills + résumé suggestions).
+- [x] **Workflow — Organize / Application record** (`stages[1]`) · 16:10 · 1600×1000 · WebP · `workflow/organize.webp` — applications table.
+- [x] **Workflow — Track / Kanban board** (`stages[2]`) · 16:10 · 1600×1000 · WebP · `workflow/track.webp` — board pipeline.
+- [x] **Workflow — Reflect / Activity & insights** (`stages[3]`) · 16:10 · 1600×1000 · WebP · `workflow/reflect.webp` — overview dashboard.
 
 ---
 
@@ -162,7 +166,7 @@ chip fallback).
 | --- | --- |
 | Homepage | 5 |
 | Orbit | 7 — ✅ complete (cover + hero are distinct recordings) |
-| ApplyFlow | 5 (hero shared with cover) |
+| ApplyFlow | 5 — ✅ complete (cover + hero are distinct recordings) |
 | ForgeUI | 1 (hero shared with cover) |
 | Ledger | 6 |
 | About | 12 (6 photos + 5 logos + résumé) |

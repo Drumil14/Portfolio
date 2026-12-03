@@ -99,7 +99,14 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Drumil14/ApplyFlow",
     },
     route: "/work/applyflow",
-    media: [],
+    media: [
+      {
+        kind: "video",
+        src: "/projects/applyflow/cover.mp4",
+        poster: "/projects/applyflow/cover-poster.webp",
+        alt: "ApplyFlow dashboard overview",
+      },
+    ],
   },
   {
     slug: "forgeui",
