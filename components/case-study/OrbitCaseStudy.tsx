@@ -82,7 +82,7 @@ export function OrbitCaseStudy() {
         onUpdate: markGlassDirty,
         onComplete: markGlassDirty,
       });
-      gsap.from(".cs-open__meta .cs-reveal-up", {
+      gsap.from(".cs-open__bar .cs-reveal-up", {
         y: 18,
         opacity: 0,
         duration: 0.7,
@@ -125,7 +125,7 @@ export function OrbitCaseStudy() {
       <CaseStudyNav chapters={cs.chapters} articleRef={articleRef} />
 
       {/* 01 — Opening / Overview */}
-      <header className="cs-open" id="overview">
+      <header className="cs-open cs-open--masthead" id="overview">
         <div className="cs-open__head">
           <span className="cs-open__eyebrow cs-reveal-up">
             Case Study <span className="cs-open__eyebrow-num">{cs.meta.number} / {cs.meta.total}</span>
