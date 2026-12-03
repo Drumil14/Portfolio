@@ -6,8 +6,9 @@ import type { ArchNode, ArchEdge } from "@/lib/work/case-studies/types";
 /**
  * Interactive architecture diagram. Nodes are laid out in tiers (client → data)
  * and connected with measured SVG links. Selecting a node reveals its
- * responsibility and highlights its connections. The data layer is deliberately
- * marked unconfirmed rather than fabricated.
+ * responsibility and highlights its connections. A node can be flagged
+ * `unconfirmed` to mark details awaiting source confirmation rather than
+ * fabricating them.
  */
 
 interface Props {
@@ -88,7 +89,7 @@ export function ArchitectureDiagram({ nodes, edges, note }: Props) {
                       nodeRefs.current[n.id] = el;
                     }}
                     className={`arch__node${active === n.id ? " arch__node--active" : ""}${
-                      n.id === "data" ? " arch__node--unconfirmed" : ""
+                      n.unconfirmed ? " arch__node--unconfirmed" : ""
                     }`}
                     onClick={() => setActive(n.id)}
                     aria-pressed={active === n.id}

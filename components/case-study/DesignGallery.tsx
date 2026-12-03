@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { GalleryItem } from "@/lib/work/case-studies/types";
 import { useMotion } from "@/components/hero/MotionContext";
 import { MediaFrame } from "./MediaFrame";
+import { GalleryLightbox } from "./GalleryLightbox";
 
 /**
  * Editorial design-exploration gallery. On desktop with motion, the section
@@ -18,6 +19,7 @@ import { MediaFrame } from "./MediaFrame";
 export function DesignGallery({ items }: { items: GalleryItem[] }) {
   const { motionEnabled, reducedMotion } = useMotion();
   const [wide, setWide] = useState(false);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -68,7 +70,15 @@ export function DesignGallery({ items }: { items: GalleryItem[] }) {
             <span className="cs-gallery__num">
               {String(i + 1).padStart(2, "0")}
             </span>
-            <MediaFrame media={item.media} className="cs-gallery__media" />
+            <button
+              type="button"
+              className="cs-gallery__open"
+              onClick={() => setOpenIndex(i)}
+              aria-label={`View ${item.title} full screen`}
+            >
+              <MediaFrame media={item.media} className="cs-gallery__media" />
+              <span className="cs-gallery__zoom" aria-hidden="true">⤢</span>
+            </button>
             <figcaption className="cs-gallery__cap">
               <span className="cs-gallery__title">{item.title}</span>
               <span className="cs-gallery__anno">{item.annotation}</span>
@@ -76,6 +86,16 @@ export function DesignGallery({ items }: { items: GalleryItem[] }) {
           </figure>
         ))}
       </div>
+
+      {openIndex !== null && (
+        <GalleryLightbox
+          items={items}
+          index={openIndex}
+          onClose={() => setOpenIndex(null)}
+          onIndex={setOpenIndex}
+          animate={motionEnabled && !reducedMotion}
+        />
+      )}
     </div>
   );
 }

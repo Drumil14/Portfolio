@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { MediaRef } from "@/lib/work/case-studies/types";
 
 /**
@@ -19,23 +19,38 @@ interface MediaFrameProps {
 }
 
 export function MediaFrame({ media, active = true, className }: MediaFrameProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [inView, setInView] = useState(false);
   const aspect = media.aspect ?? "16 / 10";
+
+  // Pause whenever the frame leaves the viewport, regardless of `active`.
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el || media.kind !== "video") return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.25 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [media.kind]);
 
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    if (active) {
+    if (active && inView) {
       if (v.preload !== "auto") v.preload = "auto";
       const p = v.play();
       if (p && typeof p.catch === "function") p.catch(() => {});
     } else {
       v.pause();
     }
-  }, [active]);
+  }, [active, inView]);
 
   return (
     <div
+      ref={frameRef}
       className={`cs-media${className ? ` ${className}` : ""}`}
       style={{ aspectRatio: aspect }}
     >

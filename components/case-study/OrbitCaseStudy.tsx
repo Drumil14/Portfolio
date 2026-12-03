@@ -213,7 +213,7 @@ export function OrbitCaseStudy() {
         {/* 04 — Design Exploration */}
         <section className="cs-section cs-section--bleed" id="design-exploration">
           <div className="cs-section__pad">
-            <ChapterHeading index="04" label="Design Exploration" />
+            <ChapterHeading index="04" label="Interface & Design System" />
             <p className="cs-lead cs-reveal">{cs.designExploration.lead}</p>
             {cs.designExploration.provisional && (
               <p className="cs-note cs-reveal">

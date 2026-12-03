@@ -30,7 +30,10 @@ export const ORBIT: CaseStudy = {
       "TanStack Query",
       "Framer Motion",
     ],
-    links: { live: null, github: null },
+    links: {
+      live: "https://orbit-rho-nine.vercel.app",
+      github: "https://github.com/Drumil14/Orbit-AI-Workspace",
+    },
     next: { number: "02", name: "ApplyFlow", slug: "applyflow", available: true },
   },
 
@@ -38,13 +41,16 @@ export const ORBIT: CaseStudy = {
     { id: "overview", index: "01", label: "Overview" },
     { id: "problem", index: "02", label: "The Problem" },
     { id: "product-thinking", index: "03", label: "Product Thinking" },
-    { id: "design-exploration", index: "04", label: "Design Exploration" },
+    { id: "design-exploration", index: "04", label: "Interface & Design System" },
     { id: "engineering", index: "05", label: "Engineering Deep Dive" },
   ],
 
   heroMedia: {
-    kind: "placeholder",
-    label: "Orbit — product overview",
+    kind: "video",
+    src: "/projects/orbit/hero.mp4",
+    poster: "/projects/orbit/hero-poster.webp",
+    label: "Orbit — product walkthrough",
+    alt: "Orbit walkthrough: dashboard, projects, project detail, tasks, and documents",
     aspect: "16 / 10",
   },
 
@@ -119,60 +125,90 @@ export const ORBIT: CaseStudy = {
   },
 
   designExploration: {
-    lead: "The interface earned its restraint. These frames trace how the composition settled on calm over density.",
-    provisional: true,
+    lead: "The shipped interface and the system beneath it, captured from the live product — one calm surface where layout, navigation, type, colour, and components stay consistent across every screen.",
+    provisional: false,
     items: [
       {
-        id: "concepts",
-        title: "Early concepts",
+        id: "overview",
+        title: "Product Overview",
         annotation:
-          "First directions tested how much of the workspace to show at once. The denser options read as powerful but anxious; the quieter ones read as focused.",
-        media: { kind: "placeholder", label: "Early concepts", aspect: "4 / 3" },
+          "The home surface pulls the day into one calm view — a synthesised brief, what to continue, today's focus, and pinned projects beside a live agenda and activity pulse.",
+        media: {
+          kind: "image",
+          src: "/projects/orbit/design/concepts.webp",
+          alt: "Orbit home dashboard with brief, focus, and pinned projects",
+          aspect: "4 / 3",
+        },
       },
       {
-        id: "wireframes",
-        title: "Wireframes",
+        id: "workspace",
+        title: "Workspace Layout",
         annotation:
-          "Low-fidelity layouts resolved the core tension: a persistent spine for navigation, a single focused column for the work itself.",
-        media: { kind: "placeholder", label: "Wireframes", aspect: "4 / 3" },
+          "Every project in one place, with a 'needs attention' lead and filterable cards — showing the layout each screen inherits: a persistent navigation spine, a single focused column, and a context rail.",
+        media: {
+          kind: "image",
+          src: "/projects/orbit/design/workspace.webp",
+          alt: "Orbit projects board with summary stats and project cards",
+          aspect: "4 / 3",
+        },
       },
       {
         id: "navigation",
-        title: "Navigation patterns",
+        title: "Navigation System",
         annotation:
-          "Explorations in how tasks, collaboration, and communication share one navigation model without each demanding its own mental map.",
-        media: { kind: "placeholder", label: "Navigation patterns", aspect: "4 / 3" },
+          "One navigation model across the workspace — a persistent sidebar of primary areas, favourites, and pinned projects, with breadcrumbs — so tasks, documents, and collaboration share a single map.",
+        media: {
+          kind: "image",
+          src: "/projects/orbit/design/navigation.webp",
+          alt: "Orbit sidebar navigation, favourites, and breadcrumb in context",
+          aspect: "4 / 3",
+        },
       },
       {
         id: "type",
-        title: "Typography & hierarchy",
+        title: "Typography & Hierarchy",
         annotation:
-          "A single sans-serif family, carrying hierarchy through weight and scale rather than through colour or ornament.",
-        media: { kind: "placeholder", label: "Typography", aspect: "4 / 3" },
+          "A single sans-serif family carries hierarchy through weight and scale — title, section headings, body, and lists stay legible without leaning on colour or ornament.",
+        media: {
+          kind: "image",
+          src: "/projects/orbit/design/type.webp",
+          alt: "Orbit document showing typographic hierarchy",
+          aspect: "4 / 3",
+        },
       },
       {
         id: "color",
-        title: "Colour system",
+        title: "Dark Mode & Color System",
         annotation:
-          "A near-neutral system so status and emphasis stay legible, with colour reserved for meaning instead of decoration.",
-        media: { kind: "placeholder", label: "Colour system", aspect: "4 / 3" },
+          "A near-neutral system, shown here in dark mode, where colour is reserved for meaning — project accents, status, and progress — rather than decoration.",
+        media: {
+          kind: "image",
+          src: "/projects/orbit/design/color.webp",
+          alt: "Orbit dashboard in dark mode showing the colour system",
+          aspect: "4 / 3",
+        },
       },
       {
         id: "components",
-        title: "Component designs",
+        title: "Interactive Components",
         annotation:
-          "The task, message, and document surfaces designed as a consistent component language so composition feels like one product.",
-        media: { kind: "placeholder", label: "Components", aspect: "4 / 3" },
+          "The command palette (⌘K) as the primary way to move, part of a consistent component language of inputs, menus, and surfaces shared across tasks, messages, and documents.",
+        media: {
+          kind: "image",
+          src: "/projects/orbit/design/components.webp",
+          alt: "Orbit command palette open over the dashboard",
+          aspect: "4 / 3",
+        },
       },
     ],
   },
 
   engineering: {
-    lead: "The engineering goal mirrors the product goal: keep one surface responsive while shared, changing data moves through it. This reflects the known stack; specifics marked provisional await the Orbit source.",
+    lead: "The engineering goal mirrors the product goal: keep one surface responsive while shared, changing data moves through it. The stack and data model below are verified against the Orbit source.",
     architecture: {
-      provisional: true,
+      provisional: false,
       note:
-        "Representative architecture for Orbit's known stack. The data layer and any backend services are intentionally left unconfirmed rather than invented — this diagram will be corrected against the repository.",
+        "Verified against the Orbit source. Orbit runs entirely in the browser: the UI and interaction layers talk to a Promise-based data-access layer over seed data and localStorage. There is no production backend yet — that boundary is drawn deliberately, so a real API can replace local persistence without rewriting components.",
       nodes: [
         { id: "client", label: "Client", role: "The browser surface a team interacts with.", tier: 0 },
         {
@@ -205,8 +241,9 @@ export const ORBIT: CaseStudy = {
         },
         {
           id: "data",
-          label: "Data source",
-          role: "The API / data layer Orbit reads from and writes to. Left unconfirmed pending source — not fabricated.",
+          label: "Data-access layer",
+          role: "Promise-based data-access functions over seed data and browser localStorage. Async by design, so a real backend can drop in behind the same interface without touching the UI.",
+          tech: ["localStorage"],
           tier: 4,
         },
       ],
@@ -224,17 +261,15 @@ export const ORBIT: CaseStudy = {
         id: "frontend",
         title: "Frontend architecture",
         body: [
-          "The app is organised around the product's surfaces — workspace, tasks, collaboration, communication — not technical layers. Each is composed from small, typed, reusable components, and TypeScript makes the shared domain explicit so three surfaces can refer to the same task safely. Next.js's App Router draws the server/client boundary; Tailwind keeps one consistent component language.",
+          "The app is organised around the product's surfaces — workspace, projects, tasks, documents, calendar — not technical layers, each composed from small, typed components on a shared Base UI / shadcn foundation. TypeScript makes the domain explicit so those surfaces can refer to the same task or project safely; React Hook Form with Zod guards every input, cmdk powers the ⌘K command palette, and TanStack Query manages the async data-access layer so views stay in sync without redundant work. Next.js's App Router draws the server/client boundary; Tailwind keeps one component language.",
         ],
-        provisional: true,
       },
       {
         id: "interaction",
         title: "Interaction engineering",
         body: [
-          "Motion is functional, not decorative — transitions preserve continuity so the app reads as one connected surface rather than a reload. Framer Motion drives them on transform and opacity only, kept off the main thread, with reduced-motion honoured and responsive behaviour that reduces the interface rather than merely rescaling it.",
+          "Motion is functional, not decorative — transitions preserve continuity so the app reads as one connected surface rather than a reload. Framer Motion drives them so state changes feel like direct manipulation, and next-themes carries a full light and dark system across every surface.",
         ],
-        provisional: true,
       },
     ],
   },

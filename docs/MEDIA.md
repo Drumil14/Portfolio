@@ -43,7 +43,7 @@ Items that can share an asset are marked **↔ shared** below.
 
 ## 1 · Homepage
 
-- [ ] **Selected Work — Orbit cover** ↔ shared with Orbit hero · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/orbit/cover.*` → `lib/work/projects.ts` (Orbit `media[]`)
+- [x] **Selected Work — Orbit cover** · 16:10 · 1600×1000 · MP4 (H.264) + WebP poster · `public/projects/orbit/cover.mp4` + `cover-poster.webp` → `lib/work/projects.ts` (Orbit `media[]`). Genuine 13.2 s dashboard capture (muted loop). _Not shared with the hero_ — Orbit uses a short cover loop and a separate, longer hero walkthrough (see Orbit note below).
 - [ ] **Selected Work — ApplyFlow cover** ↔ shared with ApplyFlow hero · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/applyflow/cover.*` → `projects.ts` (ApplyFlow `media[]`)
 - [ ] **Selected Work — ForgeUI cover** ↔ shared with ForgeUI hero · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/forgeui/cover.*` → `projects.ts` (ForgeUI `media[]`)
 - [ ] **Selected Work — Ledger cover** · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/ledger/cover.*` → `projects.ts` (Ledger `media[]`)
@@ -55,21 +55,19 @@ Items that can share an asset are marked **↔ shared** below.
 
 ---
 
-## 2 · Case Study — Orbit
+## 2 · Case Study — Orbit  ✅ complete
 
-`lib/work/case-studies/orbit.ts`
+`lib/work/case-studies/orbit.ts` · chapter 04 renamed **Design Exploration → Interface & Design System**.
+All assets are genuine captures of the live Orbit demo (see `Orbit_Media_Capture.md`
++ `Orbit_Media.zip`). Chapter 04 gallery is now `provisional: false`.
 
-- [ ] **Hero** (`heroMedia`) ↔ shared with Selected Work cover · 16:10 · 1920×1200 · WebP or MP4+poster · `public/projects/orbit/cover.*`
-- [ ] **Design gallery — Early concepts** (`designExploration.items[0].media`) · 4:3 · 1600×1200 · WebP/PNG · `public/projects/orbit/design/concepts.*`
-- [ ] **Design gallery — Wireframes** (`items[1]`) · 4:3 · 1600×1200 · WebP/PNG · `public/projects/orbit/design/wireframes.*`
-- [ ] **Design gallery — Navigation patterns** (`items[2]`) · 4:3 · 1600×1200 · WebP/PNG · `public/projects/orbit/design/navigation.*`
-- [ ] **Design gallery — Typography & hierarchy** (`items[3]`) · 4:3 · 1600×1200 · WebP/PNG · `public/projects/orbit/design/type.*`
-- [ ] **Design gallery — Colour system** (`items[4]`) · 4:3 · 1600×1200 · WebP/PNG · `public/projects/orbit/design/color.*`
-- [ ] **Design gallery — Component designs** (`items[5]`) · 4:3 · 1600×1200 · WebP/PNG · `public/projects/orbit/design/components.*`
-
-> The Orbit design gallery is currently flagged `provisional: true` in the UI
-> (no repo/design files existed at authoring). When real artifacts arrive, add
-> them and drop the provisional flag; otherwise leave it honest.
+- [x] **Hero** (`heroMedia`) · 16:10 · 1920×1200 · MP4 (H.264) + WebP poster · `public/projects/orbit/hero.mp4` + `hero-poster.webp`. A 27.8 s product walkthrough (Home → Projects → project detail → Tasks → Documents → Home), muted loop. _Distinct from the Selected Work cover_ (a shorter 13.2 s dashboard loop) rather than the shared single asset the convention above anticipated — a tighter cover and a fuller hero read better.
+- [x] **Gallery 01 — Product Overview** (`items[0]`, was "Early concepts") · 4:3 · 1600×1200 · WebP · `design/concepts.webp` — home dashboard.
+- [x] **Gallery 02 — Workspace Layout** (`items[1]`, replaced the missing "Wireframes" slot) · 4:3 · 1600×1200 · WebP · `design/workspace.webp` — real projects board (no wireframes exist; none fabricated).
+- [x] **Gallery 03 — Navigation System** (`items[2]`) · 4:3 · 1600×1200 · WebP · `design/navigation.webp` — sidebar + breadcrumb in context.
+- [x] **Gallery 04 — Typography & Hierarchy** (`items[3]`) · 4:3 · 1600×1200 · WebP · `design/type.webp` — Product Roadmap document.
+- [x] **Gallery 05 — Dark Mode & Color System** (`items[4]`) · 4:3 · 1600×1200 · WebP · `design/color.webp` — dashboard, dark theme.
+- [x] **Gallery 06 — Interactive Components** (`items[5]`) · 4:3 · 1600×1200 · WebP · `design/components.webp` — command palette (⌘K).
 
 ---
 
@@ -163,7 +161,7 @@ chip fallback).
 | Area | Placeholders |
 | --- | --- |
 | Homepage | 5 |
-| Orbit | 7 (hero shared with cover) |
+| Orbit | 7 — ✅ complete (cover + hero are distinct recordings) |
 | ApplyFlow | 5 (hero shared with cover) |
 | ForgeUI | 1 (hero shared with cover) |
 | Ledger | 6 |

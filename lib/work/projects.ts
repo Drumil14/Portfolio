@@ -70,10 +70,19 @@ export const PROJECTS: Project[] = [
       "TanStack Query",
       "Framer Motion",
     ],
-    links: { caseStudy: "/work/orbit", live: null, github: null },
+    links: {
+      caseStudy: "/work/orbit",
+      live: "https://orbit-rho-nine.vercel.app",
+      github: "https://github.com/Drumil14/Orbit-AI-Workspace",
+    },
     route: "/work/orbit",
     media: [
-      // e.g. { kind: "video", src: "/projects/orbit/cover.mp4", poster: "/projects/orbit/poster.jpg" },
+      {
+        kind: "video",
+        src: "/projects/orbit/cover.mp4",
+        poster: "/projects/orbit/cover-poster.webp",
+        alt: "Orbit workspace dashboard in motion",
+      },
     ],
   },
   {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/work/projects";
 
 /**
@@ -22,13 +22,27 @@ interface ProjectMediaProps {
 }
 
 export function ProjectMedia({ project, active }: ProjectMediaProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [inView, setInView] = useState(false);
   const asset = project.media[0];
+
+  // Pause whenever the frame leaves the viewport, regardless of `active`.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || asset?.kind !== "video") return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.25 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [asset?.kind]);
 
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    if (active) {
+    if (active && inView) {
       // Lazy-load on activation, then play.
       if (v.preload !== "auto") v.preload = "auto";
       const p = v.play();
@@ -36,10 +50,11 @@ export function ProjectMedia({ project, active }: ProjectMediaProps) {
     } else {
       v.pause();
     }
-  }, [active]);
+  }, [active, inView]);
 
   return (
     <div
+      ref={containerRef}
       className="work-media"
       data-slug={project.slug}
       aria-label={`${project.name} — project visual`}

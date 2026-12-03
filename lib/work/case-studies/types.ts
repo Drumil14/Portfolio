@@ -97,6 +97,8 @@ export interface ArchNode {
   tech?: string[];
   /** Grid column group for layout: 0 = client/edge … */
   tier: number;
+  /** Marks a node whose details are not yet confirmed from source. */
+  unconfirmed?: boolean;
 }
 
 export interface ArchEdge {
