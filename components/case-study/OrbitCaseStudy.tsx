@@ -13,7 +13,7 @@ import { MediaFrame } from "./MediaFrame";
 import { CaseStudyNav } from "./CaseStudyNav";
 import { ProblemDiagram } from "./ProblemDiagram";
 import { ProductEcosystem } from "./ProductEcosystem";
-import { DesignGallery } from "./DesignGallery";
+import { InterfaceShowcase } from "./InterfaceShowcase";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
@@ -126,7 +126,7 @@ export function OrbitCaseStudy() {
 
       {/* 01 — Opening / Overview */}
       <header className="cs-open" id="overview">
-        <div className="cs-open__left">
+        <div className="cs-open__head">
           <span className="cs-open__eyebrow cs-reveal-up">
             Case Study <span className="cs-open__eyebrow-num">{cs.meta.number} / {cs.meta.total}</span>
           </span>
@@ -137,33 +137,36 @@ export function OrbitCaseStudy() {
           </div>
           <p className="cs-open__intro cs-reveal-up">{cs.meta.intro}</p>
 
-          <dl className="cs-open__meta">
-            <div className="cs-open__meta-row cs-reveal-up">
-              <dt>Role</dt>
-              <dd>{cs.meta.role}</dd>
-            </div>
-            <div className="cs-open__meta-row cs-reveal-up">
-              <dt>Category</dt>
-              <dd>{cs.meta.category}</dd>
-            </div>
-            <div className="cs-open__meta-row cs-reveal-up">
-              <dt>Technology</dt>
-              <dd>{cs.meta.tech.join(", ")}</dd>
-            </div>
-          </dl>
+          <div className="cs-open__bar">
+            <dl className="cs-open__facts">
+              <div className="cs-open__fact cs-reveal-up">
+                <dt>Role</dt>
+                <dd>{cs.meta.role}</dd>
+              </div>
+              <div className="cs-open__fact cs-reveal-up">
+                <dt>Category</dt>
+                <dd>{cs.meta.category}</dd>
+              </div>
+              <div className="cs-open__fact cs-reveal-up">
+                <dt>Technology</dt>
+                <dd>{cs.meta.tech.join(", ")}</dd>
+              </div>
+            </dl>
 
-          {openingLinks.length > 0 && (
-            <div className="cs-open__links cs-reveal-up">
-              {openingLinks.map((l) => (
-                <a key={l.label} className="cs-link" href={l.href} target="_blank" rel="noopener noreferrer">
-                  <span className="cs-link__label">{l.label}</span>
-                  <span className="cs-link__arrow" aria-hidden="true">↗</span>
-                </a>
-              ))}
-            </div>
-          )}
+            {openingLinks.length > 0 && (
+              <div className="cs-open__links cs-reveal-up">
+                {openingLinks.map((l) => (
+                  <a key={l.label} className="cs-link" href={l.href} target="_blank" rel="noopener noreferrer">
+                    <span className="cs-link__label">{l.label}</span>
+                    <span className="cs-link__arrow" aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
-        <div className="cs-open__right cs-reveal">
+
+        <div className="cs-open__stage cs-reveal">
           <MediaFrame media={cs.heroMedia} className="cs-open__media" />
         </div>
       </header>
@@ -210,18 +213,11 @@ export function OrbitCaseStudy() {
           </div>
         </section>
 
-        {/* 04 — Design Exploration */}
-        <section className="cs-section cs-section--bleed" id="design-exploration">
-          <div className="cs-section__pad">
-            <ChapterHeading index="04" label="Interface & Design System" />
-            <p className="cs-lead cs-reveal">{cs.designExploration.lead}</p>
-            {cs.designExploration.provisional && (
-              <p className="cs-note cs-reveal">
-                Neutral placeholders — real design artefacts to be added.
-              </p>
-            )}
-          </div>
-          <DesignGallery items={cs.designExploration.items} />
+        {/* 04 — Interface & Design System */}
+        <section className="cs-section" id="design-exploration">
+          <ChapterHeading index="04" label="Interface & Design System" />
+          <p className="cs-lead cs-reveal">{cs.designExploration.lead}</p>
+          <InterfaceShowcase items={cs.designExploration.items} />
         </section>
 
         {/* 05 — Engineering Deep Dive */}

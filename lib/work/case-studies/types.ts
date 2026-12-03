@@ -77,11 +77,22 @@ export interface ProductThinkingContent {
   areas: EcosystemArea[];
 }
 
+/** Composition used to present a showcase item (varied, not uniform). */
+export type ShowcaseLayout = "full" | "split" | "annotated" | "details" | "dark" | "focus";
+
 export interface GalleryItem {
   id: string;
   title: string;
+  /** Concise caption — one line, not a paragraph. */
   annotation: string;
+  /** Full-resolution asset; opens in the lightbox for inspection. */
   media: MediaRef;
+  /** How the item is composed in the showcase. Defaults to "full". */
+  layout?: ShowcaseLayout;
+  /** Short supporting annotations (used by the "annotated" layout). */
+  notes?: string[];
+  /** Focused crops shown in place of `media` (used by "details" / "focus"). */
+  extras?: MediaRef[];
 }
 
 export interface DesignExplorationContent {

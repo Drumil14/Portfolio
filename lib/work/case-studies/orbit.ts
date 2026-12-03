@@ -125,14 +125,14 @@ export const ORBIT: CaseStudy = {
   },
 
   designExploration: {
-    lead: "The shipped interface and the system beneath it, captured from the live product — one calm surface where layout, navigation, type, colour, and components stay consistent across every screen.",
+    lead: "The shipped interface, shown at the scale it was designed for.",
     provisional: false,
     items: [
       {
         id: "overview",
         title: "Product Overview",
-        annotation:
-          "The home surface pulls the day into one calm view — a synthesised brief, what to continue, today's focus, and pinned projects beside a live agenda and activity pulse.",
+        annotation: "The home surface — one calm view of the day, synthesised from the workspace.",
+        layout: "full",
         media: {
           kind: "image",
           src: "/projects/orbit/design/concepts.webp",
@@ -144,7 +144,8 @@ export const ORBIT: CaseStudy = {
         id: "workspace",
         title: "Workspace Layout",
         annotation:
-          "Every project in one place, with a 'needs attention' lead and filterable cards — showing the layout each screen inherits: a persistent navigation spine, a single focused column, and a context rail.",
+          "Every project in one place — a persistent spine, one focused column, and a context rail. The frame each screen inherits.",
+        layout: "split",
         media: {
           kind: "image",
           src: "/projects/orbit/design/workspace.webp",
@@ -155,8 +156,13 @@ export const ORBIT: CaseStudy = {
       {
         id: "navigation",
         title: "Navigation System",
-        annotation:
-          "One navigation model across the workspace — a persistent sidebar of primary areas, favourites, and pinned projects, with breadcrumbs — so tasks, documents, and collaboration share a single map.",
+        annotation: "One model across the workspace, so every area shares a single map.",
+        layout: "annotated",
+        notes: [
+          "Persistent sidebar of primary areas",
+          "Favourites and pinned projects",
+          "Breadcrumbs keep your place",
+        ],
         media: {
           kind: "image",
           src: "/projects/orbit/design/navigation.webp",
@@ -167,20 +173,34 @@ export const ORBIT: CaseStudy = {
       {
         id: "type",
         title: "Typography & Hierarchy",
-        annotation:
-          "A single sans-serif family carries hierarchy through weight and scale — title, section headings, body, and lists stay legible without leaning on colour or ornament.",
+        annotation: "Weight and scale carry the hierarchy — no colour, no ornament.",
+        layout: "details",
         media: {
           kind: "image",
           src: "/projects/orbit/design/type.webp",
           alt: "Orbit document showing typographic hierarchy",
           aspect: "4 / 3",
         },
+        extras: [
+          {
+            kind: "image",
+            src: "/projects/orbit/design/type-detail-a.webp",
+            alt: "Document title, subtitle, and byline",
+            aspect: "1760 / 500",
+          },
+          {
+            kind: "image",
+            src: "/projects/orbit/design/type-detail-b.webp",
+            alt: "Section heading with list items",
+            aspect: "1640 / 500",
+          },
+        ],
       },
       {
         id: "color",
         title: "Dark Mode & Color System",
-        annotation:
-          "A near-neutral system, shown here in dark mode, where colour is reserved for meaning — project accents, status, and progress — rather than decoration.",
+        annotation: "A near-neutral system where colour means status, not decoration.",
+        layout: "dark",
         media: {
           kind: "image",
           src: "/projects/orbit/design/color.webp",
@@ -191,14 +211,22 @@ export const ORBIT: CaseStudy = {
       {
         id: "components",
         title: "Interactive Components",
-        annotation:
-          "The command palette (⌘K) as the primary way to move, part of a consistent component language of inputs, menus, and surfaces shared across tasks, messages, and documents.",
+        annotation: "⌘K — the primary way to move through Orbit.",
+        layout: "focus",
         media: {
           kind: "image",
           src: "/projects/orbit/design/components.webp",
           alt: "Orbit command palette open over the dashboard",
           aspect: "4 / 3",
         },
+        extras: [
+          {
+            kind: "image",
+            src: "/projects/orbit/design/components-detail.webp",
+            alt: "Orbit command palette with search and results",
+            aspect: "1192 / 408",
+          },
+        ],
       },
     ],
   },
