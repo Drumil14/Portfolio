@@ -33,8 +33,9 @@ export interface Role {
 export const CAREER: { title: string; entries: Role[] } = {
   title: "Career",
   entries: [
-    { org: "JetSweat", position: "Design Engineer Intern", dates: "Nov 2025 — Jan 2026" },
-    { org: "Prodigy Infotech", position: "Frontend Developer Intern", dates: "Sep 2023 — Oct 2023" },
+    { org: "JetSweat", position: "Design Engineer Intern", dates: "Nov 2025 — Jan 2026", logo: "/about/logos/jetsweat.png" },
+    { org: "Prodigy Infotech", position: "Frontend Developer Intern", dates: "Sep 2023 — Oct 2023", logo: "/about/logos/prodigy-infotech.svg" },
+    // Code Clause: official logo unavailable (site offline) — first-letter fallback.
     { org: "Code Clause", position: "Frontend Developer Intern", dates: "Dec 2022 — Jan 2023" },
   ],
 };
@@ -47,29 +48,71 @@ export const EDUCATION: { title: string; entries: Role[] } = {
       position: "M.S. Electrical & Computer Engineering",
       dates: "Aug 2024 — May 2026",
       meta: "GPA 3.75 / 4.00",
+      logo: "/about/logos/rutgers.svg",
     },
     {
       org: "University of Mumbai",
       position: "B.E. Electronics & Telecommunication Engineering",
       dates: "Aug 2020 — May 2024",
+      logo: "/about/logos/university-of-mumbai.svg",
     },
   ],
 };
 
+export interface TechItem {
+  name: string;
+  /** Icon slug under /about/logos/tech/<icon>.svg (official brand marks). */
+  icon?: string;
+}
+
 export interface TechGroup {
   label: string;
-  items: string[];
+  items: TechItem[];
 }
 
 export const TECH_STACK: { title: string; groups: TechGroup[] } = {
   title: "Tech stack",
   groups: [
-    { label: "Design", items: ["Figma"] },
-    { label: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "Framer Motion"] },
-    { label: "Backend & Database", items: ["Node.js", "Python", "PostgreSQL", "Prisma", "Supabase"] },
-    { label: "Mobile", items: ["React Native", "Expo"] },
-    { label: "AI & Development Tools", items: ["Claude Code", "Codex", "ChatGPT", "GitHub", "VS Code"] },
-    { label: "Deployment", items: ["Vercel"] },
+    { label: "Design", items: [{ name: "Figma", icon: "figma" }] },
+    {
+      label: "Frontend",
+      items: [
+        { name: "React", icon: "react" },
+        { name: "Next.js", icon: "nextjs" },
+        { name: "TypeScript", icon: "typescript" },
+        { name: "JavaScript", icon: "javascript" },
+        { name: "Tailwind CSS", icon: "tailwindcss" },
+        { name: "Framer Motion", icon: "framermotion" },
+      ],
+    },
+    {
+      label: "Backend & Database",
+      items: [
+        { name: "Node.js", icon: "nodejs" },
+        { name: "Python", icon: "python" },
+        { name: "PostgreSQL", icon: "postgresql" },
+        { name: "Prisma", icon: "prisma" },
+        { name: "Supabase", icon: "supabase" },
+      ],
+    },
+    {
+      label: "Mobile",
+      items: [
+        { name: "React Native", icon: "reactnative" },
+        { name: "Expo", icon: "expo" },
+      ],
+    },
+    {
+      label: "AI & Development Tools",
+      items: [
+        { name: "Claude Code", icon: "claude" },
+        { name: "Codex", icon: "codex" },
+        { name: "ChatGPT", icon: "chatgpt" },
+        { name: "GitHub", icon: "github" },
+        { name: "VS Code", icon: "vscode" },
+      ],
+    },
+    { label: "Deployment", items: [{ name: "Vercel", icon: "vercel" }] },
   ],
 };
 

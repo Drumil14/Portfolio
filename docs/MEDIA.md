@@ -148,17 +148,31 @@ no private EXIF/XMP). The old placeholder IDs (`hiking`/`sand`/`selfie`/`central
 
 ### Career / Education logos
 
-`lib/about/aboutContent.ts` — set `logo` per `Role` (currently a first-letter
-chip fallback).
+`lib/about/aboutContent.ts` — `logo` set per `Role`. Rendered in a fixed-width
+left-aligned logo rail (`.ab-list__logo`, 46×26) so square emblems and wider
+wordmarks both sit without stretch/clip and every org name stays aligned;
+transparent (no chip) behind real logos. All assets stored locally, authentic,
+unaltered.
 
-- [ ] **JetSweat** · 1:1 · SVG or 400×400 · SVG/transparent PNG · `public/about/logos/jetsweat.*`
-- [ ] **Prodigy Infotech** · 1:1 · SVG or 400×400 · SVG/PNG · `public/about/logos/prodigy.*`
-- [ ] **Code Clause** · 1:1 · SVG or 400×400 · SVG/PNG · `public/about/logos/codeclause.*`
-- [ ] **Rutgers University** · 1:1 · SVG or 400×400 · SVG/PNG · `public/about/logos/rutgers.*`
-- [ ] **University of Mumbai** · 1:1 · SVG or 400×400 · SVG/PNG · `public/about/logos/mumbai.*`
+- [x] **JetSweat** · "JETSWEAT" wordmark · 666×109 · transparent PNG · `public/about/logos/jetsweat.png` — the official JETSWEAT wordmark (bold black), isolated from the current "RituWell by JETSWEAT" lockup (jetsweatfitness.com). Chosen over the jetsweat.io "JETSWEAT Enterprise" lockup for legibility: single bold line, high contrast on off-white, no tagline/droplet clutter.
+- [x] **Prodigy Infotech** · bulb brand icon · SVG · `public/about/logos/prodigy-infotech.svg` — official Prodigy InfoTech mark (blue #3A8EFF) from prodigyinfotech.dev. The full wordmark is white-on-dark (invisible on ivory), so the brand's blue bulb icon is used for high contrast on the off-white background.
+- [ ] **Code Clause** · first-letter fallback ("C") — **official logo unavailable**: codeclause.com is offline (Cloudflare 526), no Wayback capture, GitHub shows only a default identicon. Not fabricated; drop in `public/about/logos/code-clause.*` + set `logo` if an authentic asset surfaces.
+- [x] **Rutgers University** · block "R" (official scarlet #CC0033) · SVG · `public/about/logos/rutgers.svg` — Wikimedia Commons.
+- [x] **University of Mumbai** · coat of arms emblem · SVG (314×317) · `public/about/logos/university-of-mumbai.svg` — Wikimedia (official heraldic emblem).
 
-> The tech-stack icons are intentional letter-chips — **optional** to replace
-> with real brand logos later; not blocking.
+### Tech-stack logos
+
+`lib/about/aboutContent.ts` (`TECH_STACK`, each item has an `icon` slug) →
+rendered in `.ab-tech__icon--logo` (chip chrome dropped; 1.5em box, consistent
+size/alignment). Stored locally under `public/about/logos/tech/<slug>.svg`.
+Source: **Devicon** "original" full-colour marks where available, else **Simple
+Icons** recoloured to the brand's official hex. All 20 integrated ✅:
+
+- Devicon (original brand colours): figma, react, nextjs, typescript, javascript,
+  tailwindcss, nodejs, python, postgresql, prisma, supabase, reactnative (react),
+  expo, github, vscode, vercel.
+- Simple Icons (brand hex): framermotion (Framer #0055FF), claude (#D97757),
+  codex + chatgpt (OpenAI mark #000000).
 
 ### Résumé
 
@@ -182,7 +196,7 @@ chip fallback).
 | ApplyFlow | 5 — ✅ complete (cover + hero are distinct recordings) |
 | ForgeUI | 1 — ✅ complete (cover + hero are distinct recordings) |
 | Ledger | 6 — ✅ complete (4 native screens + 16:10 cover) |
-| About | 12 — 6 photos ✅ · 5 logos + résumé still pending |
+| About | 6 photos ✅ · career/education logos 4/5 ✅ (Code Clause unavailable) · 20/20 tech logos ✅ · résumé pending |
 
 Unique 16:10 assets are reduced by the **↔ shared** reuse between each
 project's Selected Work cover and its case-study hero.

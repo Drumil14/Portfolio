@@ -18,7 +18,7 @@ function RoleList({ data }: { data: { title: string; entries: Role[] } }) {
         {data.entries.map((e) => (
           <li className="ab-list__row ab-reveal" key={e.org + e.dates}>
             <span className="ab-list__logo" aria-hidden="true">
-              {e.logo ? <img src={e.logo} alt="" /> : <span>{e.org[0]}</span>}
+              {e.logo ? <img src={e.logo} alt="" loading="lazy" decoding="async" /> : <span>{e.org[0]}</span>}
             </span>
             <span className="ab-list__main">
               <span className="ab-list__org">{e.org}</span>
@@ -99,9 +99,18 @@ export function AboutPage() {
                 <span className="ab-tech__label">{g.label}</span>
                 <ul className="ab-tech__items">
                   {g.items.map((it) => (
-                    <li className="ab-tech__item" key={it}>
-                      <span className="ab-tech__icon" aria-hidden="true">{it[0]}</span>
-                      <span>{it}</span>
+                    <li className="ab-tech__item" key={it.name}>
+                      <span
+                        className={`ab-tech__icon${it.icon ? " ab-tech__icon--logo" : ""}`}
+                        aria-hidden="true"
+                      >
+                        {it.icon ? (
+                          <img src={`/about/logos/tech/${it.icon}.svg`} alt="" loading="lazy" decoding="async" />
+                        ) : (
+                          it.name[0]
+                        )}
+                      </span>
+                      <span>{it.name}</span>
                     </li>
                   ))}
                 </ul>
