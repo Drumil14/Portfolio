@@ -5,11 +5,8 @@
  *  links, availability and location are edited in exactly one place.
  * ------------------------------------------------------------------ */
 
-/**
- * LinkedIn profile URL. No existing URL was configured in the repo — this is a
- * best guess from the email handle. CONFIRM the exact URL with Drumil.
- */
-export const LINKEDIN_URL = "https://www.linkedin.com/in/drumilmistry14";
+/** LinkedIn profile URL (confirmed by Drumil; matches the résumé header). */
+export const LINKEDIN_URL = "https://www.linkedin.com/in/drumilmistry";
 
 export interface ContactLink {
   label: string;
@@ -33,11 +30,8 @@ export const CONTACT = {
     { label: "Calendly", href: "https://calendly.com/drumilmistry14/30min", external: true },
   ] satisfies ContactLink[],
 
-  /**
-   * Résumé download. Wired and ready, but hidden until the PDF is uploaded to
-   * /public — flip `available` to true (and drop the file at `href`) to show it.
-   */
-  resume: { href: "/drumil-mistry-resume.pdf", available: false },
+  /** Résumé download — PDF lives at public/drumil-mistry-resume.pdf. */
+  resume: { href: "/drumil-mistry-resume.pdf", available: true },
 };
 
 /** The closing wordmark, shared by the footer (uppercased in CSS). */

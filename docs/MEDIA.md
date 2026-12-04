@@ -176,14 +176,15 @@ Icons** recoloured to the brand's official hex. All 20 integrated ✅:
 
 ### Résumé
 
-- [ ] **Résumé download** · PDF (Letter/A4) · `public/drumil-mistry-resume.pdf` → `lib/contact.ts` (flip `resume.available: true`)
+- [x] **Résumé download** · PDF · `public/drumil-mistry-resume.pdf` (40 KB) → `lib/contact.ts` (`resume.available: true`). Rendered as a `download` link in the Contact section + footer.
 
 ---
 
 ## Non-media follow-ups (resolve during integration)
 
-- [ ] **LinkedIn URL** — `lib/contact.ts` `LINKEDIN_URL` is a best-guess; confirm the exact profile URL.
-- [ ] **Ledger live demo URL** — `lib/work/case-studies/ledger.ts` `meta.links.live` is `null`; add it once available so the live link renders.
+- [x] **LinkedIn URL** — confirmed `https://www.linkedin.com/in/drumilmistry` (matches the résumé header); set in `lib/contact.ts`.
+- [x] **Ledger live demo URL** — `https://ledger-six-kohl.vercel.app/demo` (no-login offline demo) wired in both `lib/work/projects.ts` and `lib/work/case-studies/ledger.ts`.
+- **Calendly** — kept as-is per Drumil; the `/30min` slug resolves to a 15-minute meeting (intended).
 
 ---
 

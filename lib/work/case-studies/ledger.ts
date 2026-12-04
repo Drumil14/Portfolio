@@ -127,8 +127,8 @@ export const LEDGER: LedgerCaseStudy = {
       "Reanimated",
       "Zod",
     ],
-    // live URL not yet confirmed — left unset so no broken link renders.
-    links: { live: null, github: "https://github.com/Drumil14/Ledger" },
+    // Official live demo: the no-login, offline DemoStore entry.
+    links: { live: "https://ledger-six-kohl.vercel.app/demo", github: "https://github.com/Drumil14/Ledger" },
   },
 
   chapters: [

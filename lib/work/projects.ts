@@ -139,7 +139,7 @@ export const PROJECTS: Project[] = [
       "A personal finance application designed to make spending, budgeting, and financial planning easier to understand.",
     category: "Mobile Engineering / Product Design",
     tech: ["React Native", "Expo", "TypeScript", "Supabase"],
-    links: { caseStudy: "/work/ledger", live: null, github: "https://github.com/Drumil14/Ledger" },
+    links: { caseStudy: "/work/ledger", live: "https://ledger-six-kohl.vercel.app/demo", github: "https://github.com/Drumil14/Ledger" },
     route: "/work/ledger",
     media: [
       {
