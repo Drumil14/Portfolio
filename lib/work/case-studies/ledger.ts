@@ -100,7 +100,12 @@ export interface LedgerCaseStudy {
   ending: { headline: string; sub: string; backLabel: string };
 }
 
-const portrait = (label: string): MediaRef => ({ kind: "placeholder", label, aspect: "9 / 19.5" });
+const screen = (file: string, alt: string): MediaRef => ({
+  kind: "image",
+  src: `/projects/ledger/screens/${file}.webp`,
+  alt,
+  aspect: "9 / 19.5",
+});
 
 export const LEDGER: LedgerCaseStudy = {
   meta: {
@@ -134,7 +139,10 @@ export const LEDGER: LedgerCaseStudy = {
     { id: "engineering", index: "05", label: "Engineering" },
   ],
 
-  heroScreens: [portrait("Ledger — home"), portrait("Ledger — insights")],
+  heroScreens: [
+    screen("home", "Ledger home — spending this month, chart and recent transactions"),
+    screen("insights", "Ledger insights — category breakdown for the month"),
+  ],
 
   idea: {
     statement: "Understanding your finances should feel effortless.",
@@ -166,7 +174,7 @@ export const LEDGER: LedgerCaseStudy = {
         blurb:
           "Home opens on a single spending chart — where the money went this month, read before any list. Tap a slice to drill straight into the transactions behind it.",
         highlights: ["Spending chart on Home", "Drill-down to transactions", "Balance front and centre"],
-        screen: portrait("Home · spending overview"),
+        screen: screen("home", "Ledger home — the month's spending at a glance"),
       },
       {
         id: "transactions",
@@ -176,7 +184,7 @@ export const LEDGER: LedgerCaseStudy = {
         blurb:
           "A searchable activity history with full create, edit and delete. Recurring charges are detected and offered for confirmation instead of silently repeating.",
         highlights: ["Full CRUD + search", "Recurring detection", "Scan a receipt to add"],
-        screen: portrait("Activity · transactions"),
+        screen: screen("transactions", "Ledger activity — searchable transaction history grouped by day"),
       },
       {
         id: "insights",
@@ -186,7 +194,7 @@ export const LEDGER: LedgerCaseStudy = {
         blurb:
           "Insights breaks the month into categories and projects where the pace is heading — the patterns a running list never shows you, computed deterministically.",
         highlights: ["Category breakdowns", "Month-end projections", "Pure-function analytics"],
-        screen: portrait("Insights · categories"),
+        screen: screen("insights", "Ledger insights — where the money went, by category"),
       },
       {
         id: "budget",
@@ -196,7 +204,7 @@ export const LEDGER: LedgerCaseStudy = {
         blurb:
           "A monthly budget with live utilisation, plus local reminders as a threshold approaches — so a limit is a plan you keep, not a surprise at month's end.",
         highlights: ["Monthly budget tracking", "Utilisation progress", "Threshold notifications"],
-        screen: portrait("Budget · utilisation"),
+        screen: screen("budget", "Ledger budget — monthly limit, spent, remaining and utilisation"),
       },
     ],
   },

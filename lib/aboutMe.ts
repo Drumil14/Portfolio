@@ -20,6 +20,9 @@ export const ABOUT_ME = {
 
   link: { label: "More About Me", href: "/about" },
 
-  /** Single portrait placeholder (real image dropped in later, never now). */
-  photo: { label: "Drumil", media: null as { src: string; kind: "image" } | null },
+  /** Single portrait — professional headshot (1122×1402, native 4:5). */
+  photo: {
+    label: "Drumil",
+    media: { src: "/about/portrait.webp", kind: "image" } as { src: string; kind: "image" } | null,
+  },
 };

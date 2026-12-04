@@ -126,6 +126,17 @@
   text-transform: uppercase;
   color: color-mix(in srgb, var(--ink) 40%, transparent);
 }
+/* Real photograph. ar on .ab-ph matches each image's native ratio, so
+   object-fit: cover fills the frame with no actual crop — full, undistorted
+   photos both at rest and when expanded. */
+.ab-ph__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
 /* stickers — no white border, just a rounded chip */
 .ab-ph--sticker .ab-ph__card {
   padding: 0;

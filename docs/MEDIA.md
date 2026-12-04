@@ -46,8 +46,8 @@ Items that can share an asset are marked **↔ shared** below.
 - [x] **Selected Work — Orbit cover** · 16:10 · 1600×1000 · MP4 (H.264) + WebP poster · `public/projects/orbit/cover.mp4` + `cover-poster.webp` → `lib/work/projects.ts` (Orbit `media[]`). Genuine 13.2 s dashboard capture (muted loop). _Not shared with the hero_ — Orbit uses a short cover loop and a separate, longer hero walkthrough (see Orbit note below).
 - [x] **Selected Work — ApplyFlow cover** · 16:10 · 1600×1000 · MP4 (H.264) + WebP poster · `public/projects/applyflow/cover.mp4` + `cover-poster.webp` → `projects.ts` (ApplyFlow `media[]`). 11.3 s overview-dashboard loop. _Not shared with hero_ (distinct cover loop + longer hero walkthrough, as with Orbit).
 - [x] **Selected Work — ForgeUI cover** · 16:10 · 1600×1000 · MP4 (H.264) + WebP poster · `public/projects/forgeui/cover.mp4` + `cover-poster.webp` → `projects.ts` (ForgeUI `media[]`). 11.0 s cinematic workspace loop. _Not shared with hero_ (distinct cover + longer hero walkthrough).
-- [ ] **Selected Work — Ledger cover** · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/ledger/cover.*` → `projects.ts` (Ledger `media[]`)
-- [ ] **A Little About Me — portrait** · 4:5 · 1000×1250 · WebP/JPG · `public/about/portrait.*` → `lib/aboutMe.ts` (`photo.media`)
+- [x] **Selected Work — Ledger cover** · 16:10 · 1600×1000 · MP4 (H.264) + WebP poster · `public/projects/ledger/cover.mp4` + `cover-poster.webp` → `projects.ts` (Ledger `media[]`). A landscape two-phone composition (Home + Insights, live scroll) on warm ivory — 14.4 s loop.
+- [x] **A Little About Me — portrait** · 4:5 · 1122×1402 · WebP · `public/about/portrait.webp` → `lib/aboutMe.ts` (`photo.media`). Supplied professional headshot (native 4:5 → fills the frame with no distortion); natural colors, ICC profile retained, no private EXIF/XMP.
 
 > Ledger's Selected Work cover is 16:10 (landscape reel frame), while its case
 > study uses portrait phone screens — so it does not share with the case study.
@@ -102,21 +102,26 @@ diagram are unchanged (synthetic, in-component).
 
 ---
 
-## 5 · Case Study — Ledger
+## 5 · Case Study — Ledger  ✅ complete
 
-`lib/work/case-studies/ledger.ts` — portrait phone screens (9:19.5, e.g. a real
-iPhone capture at 1170×2532). Screen recordings (MP4) auto-play only when the
-feature is active.
+`lib/work/case-studies/ledger.ts` — portrait phone screens captured at native
+**1170×2532** from the live Expo **web demo** (`ledger-six-kohl.vercel.app/demo`),
+which runs entirely on the in-memory DemoStore (no account, no Supabase). See
+`Ledger_Media.zip` + its `CAPTURE_REPORT.md`. The approved immersive showcase and
+scroll-driven transitions are unchanged; stills are used for maximum sharpness.
 
-- [ ] **Hero screen — Home** (`heroScreens[0]`) · 9:19.5 · 1170×2532 · PNG/WebP or MP4+poster · `public/projects/ledger/screens/home.*`
-- [ ] **Hero screen — Insights** (`heroScreens[1]`) · 9:19.5 · 1170×2532 · PNG/WebP or MP4+poster · `public/projects/ledger/screens/insights.*`
-- [ ] **Feature — Financial overview** (`experience.features[0].screen`) · 9:19.5 · 1170×2532 · PNG/WebP or MP4+poster · `public/projects/ledger/screens/overview.*`
-- [ ] **Feature — Transaction management** (`features[1]`) · 9:19.5 · 1170×2532 · PNG/WebP or MP4+poster · `public/projects/ledger/screens/transactions.*`
-- [ ] **Feature — Spending insights** (`features[2]`) · 9:19.5 · 1170×2532 · PNG/WebP or MP4+poster · `public/projects/ledger/screens/categories.*`
-- [ ] **Feature — Budget planning** (`features[3]`) · 9:19.5 · 1170×2532 · PNG/WebP or MP4+poster · `public/projects/ledger/screens/budget.*`
+- [x] **Hero screen — Home** (`heroScreens[0]`) · 9:19.5 · 1170×2532 · WebP · `screens/home.webp`
+- [x] **Hero screen — Insights** (`heroScreens[1]`) · 9:19.5 · 1170×2532 · WebP · `screens/insights.webp`
+- [x] **Feature — Financial overview** (`features[0]`) · 9:19.5 · 1170×2532 · WebP · reuses `screens/home.webp` (same Home screen)
+- [x] **Feature — Transaction management** (`features[1]`) · 9:19.5 · 1170×2532 · WebP · `screens/transactions.webp`
+- [x] **Feature — Spending insights** (`features[2]`) · 9:19.5 · 1170×2532 · WebP · reuses `screens/insights.webp`
+- [x] **Feature — Budget planning** (`features[3]`) · 9:19.5 · 1170×2532 · WebP · `screens/budget.webp`
 
-> The Home / overview screens may overlap — reuse one capture across
-> `heroScreens[0]` and `features[0]` if they show the same screen.
+> Four distinct native-resolution screens (home, transactions, insights, budget);
+> Home and Insights are reused across the hero and showcase as the spec allows.
+> **Blocker note:** no Android/iOS simulator was available on this machine (no
+> SDK / adb / Java), so captures were taken from the official Expo **web** build
+> of the app — the genuine product, not a mock.
 
 ---
 
@@ -124,18 +129,22 @@ feature is active.
 
 ### Photo collection
 
-`lib/about/photos.ts` — set `media` per item. Overlapping personal cluster;
-each has its own aspect ratio (`ar`).
+`lib/about/photos.ts` — `media` set per item. Overlapping personal cluster;
+each uses its **native aspect ratio** (`ar`), so `object-fit: cover` fills the
+frame with no real crop — full, undistorted photos both at rest and when
+expanded. All six are supplied originals (natural colors, ICC profile retained,
+no private EXIF/XMP). The old placeholder IDs (`hiking`/`sand`/`selfie`/`central`/
+`dog`/`shades`) were replaced with photo-named IDs below.
 
-- [ ] **`hiking` — "Trail"** · 1.45:1 landscape · 1600×1100 · WebP/JPG · `public/about/photos/hiking.*`
-- [ ] **`sand` — "Coast"** · 0.72:1 portrait · 1080×1500 · WebP/JPG · `public/about/photos/sand.*`
-- [ ] **`selfie` — "Me"** · 0.78:1 portrait · 1080×1385 · WebP/JPG · `public/about/photos/selfie.*`
-- [ ] **`central` — "Summit"** (largest, centre) · 1.5:1 landscape · 1800×1200 · WebP/JPG · `public/about/photos/central.*`
-- [ ] **`dog` — "Good boy"** · 0.82:1 · 1080×1317 · WebP/JPG · `public/about/photos/dog.*`
-- [ ] **`shades` — "Portrait"** · 0.74:1 portrait · 1080×1460 · WebP/JPG · `public/about/photos/shades.*`
+- [x] **`winter` — "Snow day"** (dominant, centre) · 3:4 portrait · 1536×2048 · WebP · `public/about/photos/winter.webp`
+- [x] **`cafe` — "A moment away from the screen"** (left support) · 3:4 portrait · 1086×1448 · WebP · `public/about/photos/cafe.webp`
+- [x] **`nyc-skyline` — "City lights"** (right support) · 9:16 portrait · 1152×2048 · WebP · `public/about/photos/nyc-skyline.webp`
+- [x] **`autumn` — "Autumn colors"** (top-left accent) · 3:4 portrait · 1536×2048 · WebP · `public/about/photos/autumn.webp`
+- [x] **`empire-state` — "New York after dark"** (top-right accent) · 9:16 portrait · 1152×2048 · WebP · `public/about/photos/empire-state.webp`
+- [x] **`ramen` — "Good food"** (bottom accent) · 9:16 portrait · 1152×2048 · WebP · `public/about/photos/ramen.webp`
 
 > The 3 stickers (`st-deploy`, `st-mark`, `st-cam`) are decorative glyphs —
-> **no media required.**
+> **no media required.** They were repositioned into the gaps of the new layout.
 
 ### Career / Education logos
 
@@ -168,12 +177,12 @@ chip fallback).
 
 | Area | Placeholders |
 | --- | --- |
-| Homepage | 5 |
+| Homepage | 5 — portrait ✅ (4 Selected Work covers + portrait) |
 | Orbit | 7 — ✅ complete (cover + hero are distinct recordings) |
 | ApplyFlow | 5 — ✅ complete (cover + hero are distinct recordings) |
 | ForgeUI | 1 — ✅ complete (cover + hero are distinct recordings) |
-| Ledger | 6 |
-| About | 12 (6 photos + 5 logos + résumé) |
+| Ledger | 6 — ✅ complete (4 native screens + 16:10 cover) |
+| About | 12 — 6 photos ✅ · 5 logos + résumé still pending |
 
 Unique 16:10 assets are reduced by the **↔ shared** reuse between each
 project's Selected Work cover and its case-study hero.

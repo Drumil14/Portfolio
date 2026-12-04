@@ -141,6 +141,13 @@ export const PROJECTS: Project[] = [
     tech: ["React Native", "Expo", "TypeScript", "Supabase"],
     links: { caseStudy: "/work/ledger", live: null, github: "https://github.com/Drumil14/Ledger" },
     route: "/work/ledger",
-    media: [],
+    media: [
+      {
+        kind: "video",
+        src: "/projects/ledger/cover.mp4",
+        poster: "/projects/ledger/cover-poster.webp",
+        alt: "Ledger — personal finance app screens",
+      },
+    ],
   },
 ];

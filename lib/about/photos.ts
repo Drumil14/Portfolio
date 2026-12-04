@@ -4,8 +4,9 @@
  *  A centralised, declarative layout so photos are trivial to add, remove or
  *  rearrange later. Positions are percentages of the landscape canvas
  *  (center-based: x/y mark each item's centre), so the composition scales
- *  cleanly. `media` stays null for now — labelled neutral placeholders render
- *  at the correct dimensions until the real photographs are supplied.
+ *  cleanly. Each photo's `ar` is its REAL native aspect ratio, so the resting
+ *  cluster and the expanded viewer both show the full, uncropped photograph —
+ *  no forced crops, no clipped faces, no distortion.
  * ------------------------------------------------------------------ */
 
 export type PhotoKind = "landscape" | "portrait" | "small" | "sticker";
@@ -13,14 +14,14 @@ export type PhotoKind = "landscape" | "portrait" | "small" | "sticker";
 export interface PhotoItem {
   id: string;
   kind: PhotoKind;
-  /** Placeholder caption (replaced by the real image later). */
+  /** Caption — also used as the accessible label. */
   label: string;
   /** Centre position as % of the canvas. */
   x: number;
   y: number;
   /** Width as % of canvas width. Height follows the aspect ratio. */
   w: number;
-  /** Aspect ratio (width / height). */
+  /** Aspect ratio (width / height) — the image's real native ratio. */
   ar: number;
   /** Resting rotation, degrees. */
   rot: number;
@@ -38,46 +39,67 @@ export interface PhotoItem {
   media?: { src: string; poster?: string; kind: "image" | "video" } | null;
 }
 
-/** The arrangement — a playful, overlapping cluster, not a grid. */
+/* Native pixel sizes (for reference):
+ *   winter 1536×2048 (3:4)   cafe 1086×1448 (3:4)   autumn 1536×2048 (3:4)
+ *   nyc-skyline / ramen / empire-state 1152×2048 (9:16)
+ * ar values below are width/height of each of those. */
+const AR_3x4 = 0.75;
+const AR_9x16 = 0.5625;
+
+/** The arrangement — a playful, overlapping cluster, not a grid.
+ *  winter anchors the centre; cafe + skyline flank it; autumn, Empire State
+ *  and ramen fill the corners. All use native ratios so nothing is cropped. */
 export const PHOTOS: PhotoItem[] = [
+  // Dominant central photograph.
   {
-    id: "hiking",
-    kind: "landscape",
-    label: "Trail",
-    x: 26, y: 48, w: 30, ar: 1.45, rot: -9, z: 2, depth: 1.35, expandable: true, media: null,
-  },
-  {
-    id: "sand",
+    id: "winter",
     kind: "portrait",
-    label: "Coast",
-    x: 75, y: 46, w: 20, ar: 0.72, rot: 7, z: 2, depth: 1.35, expandable: true, media: null,
+    label: "Snow day",
+    x: 48, y: 51, w: 27, ar: AR_3x4, rot: -3, z: 5, depth: 0.5, expandable: true,
+    media: { src: "/about/photos/winter.webp", kind: "image" },
   },
+  // Left supporting portrait.
   {
-    id: "selfie",
+    id: "cafe",
     kind: "portrait",
-    label: "Me",
-    x: 50, y: 22, w: 21, ar: 0.78, rot: 4, z: 4, depth: 1.0, expandable: true, media: null,
+    label: "A moment away from the screen",
+    x: 25, y: 45, w: 20, ar: AR_3x4, rot: -7, z: 3, depth: 1.05, expandable: true,
+    media: { src: "/about/photos/cafe.webp", kind: "image" },
   },
+  // Right supporting photograph — tall night skyline.
   {
-    id: "central",
-    kind: "landscape",
-    label: "Summit",
-    x: 50, y: 55, w: 38, ar: 1.5, rot: -2, z: 5, depth: 0.55, expandable: true, media: null,
+    id: "nyc-skyline",
+    kind: "portrait",
+    label: "City lights",
+    x: 71, y: 48, w: 19, ar: AR_9x16, rot: 6, z: 3, depth: 1.05, expandable: true,
+    media: { src: "/about/photos/nyc-skyline.webp", kind: "image" },
   },
+  // Top-left colour accent.
   {
-    id: "dog",
+    id: "autumn",
     kind: "small",
-    label: "Good boy",
-    x: 34, y: 78, w: 18, ar: 0.82, rot: -11, z: 6, depth: 1.7, expandable: true, media: null,
+    label: "Autumn colors",
+    x: 25, y: 22, w: 15, ar: AR_3x4, rot: 6, z: 4, depth: 1.5, expandable: true,
+    media: { src: "/about/photos/autumn.webp", kind: "image" },
   },
+  // Top-right dark accent — nestled against the skyline (both NYC night shots).
   {
-    id: "shades",
-    kind: "portrait",
-    label: "Portrait",
-    x: 53, y: 80, w: 17, ar: 0.74, rot: 7, z: 7, depth: 1.25, expandable: true, media: null,
+    id: "empire-state",
+    kind: "small",
+    label: "New York after dark",
+    x: 70, y: 19, w: 10.5, ar: AR_9x16, rot: 8, z: 4, depth: 1.6, expandable: true,
+    media: { src: "/about/photos/empire-state.webp", kind: "image" },
   },
-  // Stickers — small decorative marks, do not expand.
-  { id: "st-deploy", kind: "sticker", label: "", glyph: "▲", dark: true, x: 27, y: 26, w: 7.5, ar: 1, rot: -8, z: 9, depth: 2.0 },
-  { id: "st-mark", kind: "sticker", label: "", glyph: "DM", x: 64, y: 23, w: 7.5, ar: 1, rot: 10, z: 9, depth: 2.2 },
-  { id: "st-cam", kind: "sticker", label: "", glyph: "◉", dark: true, x: 67, y: 73, w: 8, ar: 1, rot: 9, z: 9, depth: 1.9 },
+  // Bottom accent.
+  {
+    id: "ramen",
+    kind: "small",
+    label: "Good food",
+    x: 37, y: 78, w: 13, ar: AR_9x16, rot: -9, z: 6, depth: 1.7, expandable: true,
+    media: { src: "/about/photos/ramen.webp", kind: "image" },
+  },
+  // Stickers — small decorative marks tucked into the gaps, do not expand.
+  { id: "st-mark", kind: "sticker", label: "", glyph: "DM", x: 47, y: 11, w: 7, ar: 1, rot: -6, z: 9, depth: 2.2 },
+  { id: "st-cam", kind: "sticker", label: "", glyph: "◉", dark: true, x: 86, y: 82, w: 7.5, ar: 1, rot: 10, z: 9, depth: 1.9 },
+  { id: "st-deploy", kind: "sticker", label: "", glyph: "▲", dark: true, x: 13, y: 78, w: 7, ar: 1, rot: -8, z: 9, depth: 2.0 },
 ];

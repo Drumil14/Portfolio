@@ -10,30 +10,33 @@
 .lg-phone {
   position: relative;
   width: 100%;
-  aspect-ratio: 9 / 19.5;
-  border-radius: clamp(1.6rem, 2.4vw, 2.6rem);
-  background: #15140f;
-  padding: clamp(0.35rem, 0.6vw, 0.6rem);
-  box-shadow: 0 34px 70px -34px rgba(20, 18, 14, 0.45), 0 2px 10px rgba(20, 18, 14, 0.1);
+  /* full device incl. titanium rail + safe areas (matches the SVG viewBox
+     1068 × 2393, so the frame and screen window align exactly) */
+  aspect-ratio: 1068 / 2393;
+  border-radius: 15.4% / 6.85%; /* device outer corner (for the drop shadow) */
+  background: #0a0a0a; /* glass/bezel black shown between the rail and screen */
+  box-shadow:
+    0 22px 48px -22px rgba(22, 18, 12, 0.3),
+    0 4px 12px rgba(22, 18, 12, 0.1);
 }
-.lg-phone__notch {
-  position: absolute;
-  top: clamp(0.65rem, 1vw, 1rem);
-  left: 50%;
-  transform: translateX(-50%);
-  width: 30%;
-  height: clamp(0.45rem, 0.75vw, 0.65rem);
-  border-radius: 999px;
-  background: #15140f;
-  z-index: 2;
-}
+/* the display window — sits inside the rail + thin bezel (inset 36 of 1068/2393) */
 .lg-phone__screen {
-  position: relative;
+  position: absolute;
+  inset: 1.5% 3.37%;
+  border-radius: 12.85% / 5.52%;
+  overflow: hidden;
+  background: #fafaf8; /* app background → seamless safe-area bands */
+  z-index: 1;
+}
+/* SVG hardware frame drawn over the display window */
+.lg-phone__frame {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  border-radius: clamp(1.25rem, 2vw, 2.1rem);
-  overflow: hidden;
-  background: #e7e5df;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
 }
 .lg-phone__ph {
   position: absolute;
@@ -57,11 +60,16 @@
   color: color-mix(in srgb, var(--ink) 32%, transparent);
 }
 .lg-phone__media {
+  /* inset below the Dynamic Island; native aspect preserved (no stretch, no
+     crop), full width, so headings clear the island and the bottom nav stays
+     fully visible above the home-indicator band */
   position: absolute;
-  inset: 0;
+  top: 5.6%;
+  left: 0;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1170 / 2532;
   object-fit: cover;
+  display: block;
 }
 
 /* ================================================================== *
@@ -147,7 +155,7 @@
 .lg-stage__screens {
   position: relative;
   width: min(66%, 300px);
-  aspect-ratio: 9 / 19.5;
+  aspect-ratio: 1068 / 2393;
 }
 .lg-screen {
   position: absolute;

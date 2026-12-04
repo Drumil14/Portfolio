@@ -176,6 +176,17 @@ export function PhotoCollection() {
               >
                 {p.kind === "sticker" ? (
                   <span className={`ab-sticker${p.dark ? " ab-sticker--dark" : ""}`}>{p.glyph}</span>
+                ) : p.media ? (
+                  <span className="ab-ph__fill" aria-hidden="true">
+                    <img
+                      className="ab-ph__img"
+                      src={p.media.src}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      draggable={false}
+                    />
+                  </span>
                 ) : (
                   <span className="ab-ph__fill" aria-hidden="true">
                     <span className="ab-ph__label">{p.label}</span>
