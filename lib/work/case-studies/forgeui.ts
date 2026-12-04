@@ -112,7 +112,14 @@ export const FORGEUI: ForgeUiCaseStudy = {
     { id: "architecture", index: "04", label: "Architecture" },
   ],
 
-  heroMedia: { kind: "placeholder", label: "ForgeUI — workspace", aspect: "16 / 10" },
+  heroMedia: {
+    kind: "video",
+    src: "/projects/forgeui/hero.mp4",
+    poster: "/projects/forgeui/hero-poster.webp",
+    label: "ForgeUI — workspace walkthrough",
+    alt: "ForgeUI walkthrough: workspace, component generation, inspector, and the verifier",
+    aspect: "16 / 10",
+  },
 
   overview: {
     lead: "Design-to-code usually means a black box and a hopeful paste. ForgeUI makes both halves inspectable.",

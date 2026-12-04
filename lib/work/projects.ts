@@ -122,7 +122,14 @@ export const PROJECTS: Project[] = [
       github: "https://github.com/Drumil14/ForgeUI",
     },
     route: "/work/forgeui",
-    media: [],
+    media: [
+      {
+        kind: "video",
+        src: "/projects/forgeui/cover.mp4",
+        poster: "/projects/forgeui/cover-poster.webp",
+        alt: "ForgeUI workspace — Figma to React components",
+      },
+    ],
   },
   {
     slug: "ledger",

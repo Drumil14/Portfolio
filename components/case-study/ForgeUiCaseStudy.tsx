@@ -77,7 +77,7 @@ export function ForgeUiCaseStudy() {
         onUpdate: markGlassDirty,
         onComplete: markGlassDirty,
       });
-      gsap.from(".cs-open__meta .cs-reveal-up", {
+      gsap.from(".cs-open__bar .cs-reveal-up", {
         y: 18,
         opacity: 0,
         duration: 0.7,
@@ -105,8 +105,8 @@ export function ForgeUiCaseStudy() {
       <CaseStudyNav chapters={cs.chapters} articleRef={articleRef} />
 
       {/* 01 — Overview */}
-      <header className="cs-open" id="overview">
-        <div className="cs-open__left">
+      <header className="cs-open cs-open--masthead" id="overview">
+        <div className="cs-open__head">
           <span className="cs-open__eyebrow cs-reveal-up">
             Case Study <span className="cs-open__eyebrow-num">{cs.meta.number} / {cs.meta.total}</span>
           </span>
@@ -117,33 +117,36 @@ export function ForgeUiCaseStudy() {
           </div>
           <p className="cs-open__intro cs-reveal-up">{cs.meta.intro}</p>
 
-          <dl className="cs-open__meta">
-            <div className="cs-open__meta-row cs-reveal-up">
-              <dt>Role</dt>
-              <dd>{cs.meta.role}</dd>
-            </div>
-            <div className="cs-open__meta-row cs-reveal-up">
-              <dt>Category</dt>
-              <dd>{cs.meta.category}</dd>
-            </div>
-            <div className="cs-open__meta-row cs-reveal-up">
-              <dt>Technology</dt>
-              <dd>{cs.meta.tech.join(", ")}</dd>
-            </div>
-          </dl>
+          <div className="cs-open__bar">
+            <dl className="cs-open__facts">
+              <div className="cs-open__fact cs-reveal-up">
+                <dt>Role</dt>
+                <dd>{cs.meta.role}</dd>
+              </div>
+              <div className="cs-open__fact cs-reveal-up">
+                <dt>Category</dt>
+                <dd>{cs.meta.category}</dd>
+              </div>
+              <div className="cs-open__fact cs-reveal-up">
+                <dt>Technology</dt>
+                <dd>{cs.meta.tech.join(", ")}</dd>
+              </div>
+            </dl>
 
-          {links.length > 0 && (
-            <div className="cs-open__links cs-reveal-up">
-              {links.map((l) => (
-                <a key={l.label} className="cs-link" href={l.href} target="_blank" rel="noopener noreferrer">
-                  <span className="cs-link__label">{l.label}</span>
-                  <span className="cs-link__arrow" aria-hidden="true">↗</span>
-                </a>
-              ))}
-            </div>
-          )}
+            {links.length > 0 && (
+              <div className="cs-open__links cs-reveal-up">
+                {links.map((l) => (
+                  <a key={l.label} className="cs-link" href={l.href} target="_blank" rel="noopener noreferrer">
+                    <span className="cs-link__label">{l.label}</span>
+                    <span className="cs-link__arrow" aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
-        <div className="cs-open__right cs-reveal">
+
+        <div className="cs-open__stage cs-reveal">
           <MediaFrame media={cs.heroMedia} className="cs-open__media" />
         </div>
       </header>

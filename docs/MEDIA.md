@@ -45,7 +45,7 @@ Items that can share an asset are marked **↔ shared** below.
 
 - [x] **Selected Work — Orbit cover** · 16:10 · 1600×1000 · MP4 (H.264) + WebP poster · `public/projects/orbit/cover.mp4` + `cover-poster.webp` → `lib/work/projects.ts` (Orbit `media[]`). Genuine 13.2 s dashboard capture (muted loop). _Not shared with the hero_ — Orbit uses a short cover loop and a separate, longer hero walkthrough (see Orbit note below).
 - [x] **Selected Work — ApplyFlow cover** · 16:10 · 1600×1000 · MP4 (H.264) + WebP poster · `public/projects/applyflow/cover.mp4` + `cover-poster.webp` → `projects.ts` (ApplyFlow `media[]`). 11.3 s overview-dashboard loop. _Not shared with hero_ (distinct cover loop + longer hero walkthrough, as with Orbit).
-- [ ] **Selected Work — ForgeUI cover** ↔ shared with ForgeUI hero · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/forgeui/cover.*` → `projects.ts` (ForgeUI `media[]`)
+- [x] **Selected Work — ForgeUI cover** · 16:10 · 1600×1000 · MP4 (H.264) + WebP poster · `public/projects/forgeui/cover.mp4` + `cover-poster.webp` → `projects.ts` (ForgeUI `media[]`). 11.0 s cinematic workspace loop. _Not shared with hero_ (distinct cover + longer hero walkthrough).
 - [ ] **Selected Work — Ledger cover** · 16:10 · 1600×1000 · WebP or MP4+poster · `public/projects/ledger/cover.*` → `projects.ts` (Ledger `media[]`)
 - [ ] **A Little About Me — portrait** · 4:5 · 1000×1250 · WebP/JPG · `public/about/portrait.*` → `lib/aboutMe.ts` (`photo.media`)
 
@@ -87,14 +87,18 @@ clickable visuals; the AI pipeline diagram is unchanged.
 
 ---
 
-## 4 · Case Study — ForgeUI
+## 4 · Case Study — ForgeUI  ✅ complete
 
-`lib/work/case-studies/forgeui.ts`
+`lib/work/case-studies/forgeui.ts`. Genuine captures of the live demo (light
+theme). See `ForgeUI_Media.zip` + its `CAPTURE_REPORT.md`. Opening migrated to
+the masthead (dominant hero). The Transform Bench, Verifier, and architecture
+diagram are unchanged (synthetic, in-component).
 
-- [ ] **Hero** (`heroMedia`) ↔ shared with Selected Work cover · 16:10 · 1920×1200 · WebP or MP4+poster · `public/projects/forgeui/cover.*`
+- [x] **Hero** (`heroMedia`) · 16:10 · 1920×1200 · MP4 (H.264) + WebP poster · `public/projects/forgeui/hero.mp4` + `hero-poster.webp`. 27.6 s walkthrough — workspace → component generation → inspector (Code / Classes / A11y / Props) → responsive preview → the live Verifier (`/demo`, Acme page with violation overlays). _Distinct from the cover_ (shorter cover loop + fuller hero).
 
 > ForgeUI's Transform Bench and Verifier render synthetic artifacts
 > (code / tokens / layer trees) in-component — **no media files needed there.**
+> Verification *is* demonstrable live at `/demo` and appears in the hero video.
 
 ---
 
@@ -167,7 +171,7 @@ chip fallback).
 | Homepage | 5 |
 | Orbit | 7 — ✅ complete (cover + hero are distinct recordings) |
 | ApplyFlow | 5 — ✅ complete (cover + hero are distinct recordings) |
-| ForgeUI | 1 (hero shared with cover) |
+| ForgeUI | 1 — ✅ complete (cover + hero are distinct recordings) |
 | Ledger | 6 |
 | About | 12 (6 photos + 5 logos + résumé) |
 
