@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,13 +14,12 @@ if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
 /**
  * The global footer — one reusable closing across the homepage, About and every
- * case study. A compact meta row (links, location, live New-York time,
- * copyright, back-to-top) sits above an oversized DRUMIL MISTRY wordmark that
- * spans almost the full width and is refracted by the single global glass lens
- * (same mechanism as the case-study titles — no new glass engine).
- *
- * `showLinks` is off on the homepage, where the Contact section already carries
- * the prominent links, so the content never repeats.
+ * case study. Three layers: a meta bar (location · live time · back to top), an
+ * oversized DRUMIL MISTRY wordmark sized by actual measurement (never a guessed
+ * viewport unit) so it fills the width without clipping, and a credit bar. The
+ * wordmark is refracted by the single global glass lens (same mechanism as the
+ * case-study titles — no new glass engine) and reveals on scroll, completing
+ * before the visitor reaches the bottom.
  */
 
 function useLocalTime() {
@@ -40,13 +39,59 @@ function useLocalTime() {
   return time;
 }
 
-export function SiteFooter({ showLinks = true }: { showLinks?: boolean }) {
+export function SiteFooter({ showLinks = false }: { showLinks?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const wordRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLSpanElement>(null);
   const { glassRendering, motionEnabled, reducedMotion } = useMotion();
   const animate = motionEnabled && !reducedMotion;
   const time = useLocalTime();
   const year = new Date().getFullYear();
+
+  // Size the wordmark from its ACTUAL rendered text width (measured at a
+  // reference size with a Range, so a constrained/overflowing box never reports
+  // a clipped width), not a guessed vw — it fills the content box edge-to-edge
+  // without horizontal clipping at any viewport. CSS carries a vw fallback.
+  const fitWordmark = useCallback(() => {
+    const inner = innerRef.current;
+    const box = wordRef.current;
+    if (!inner || !box) return;
+    const cs = getComputedStyle(box);
+    const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (avail <= 0) return;
+    const BASE = 200;
+    inner.style.fontSize = `${BASE}px`;
+    // True rendered text width (includes letter-spacing, ignores box clamping).
+    let natural = 0;
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(inner);
+      natural = range.getBoundingClientRect().width;
+    } catch {
+      /* fall through */
+    }
+    if (!natural) natural = inner.scrollWidth;
+    if (natural > 0) {
+      inner.style.fontSize = `${(avail / natural) * BASE}px`;
+      markGlassDirty();
+    }
+  }, []);
+
+  useEffect(() => {
+    fitWordmark();
+    window.addEventListener("resize", fitWordmark);
+    // Any container-size change (not just window resize) re-fits.
+    const ro = new ResizeObserver(() => fitWordmark());
+    if (wordRef.current) ro.observe(wordRef.current);
+    // Re-fit once the web font is ready (metrics differ from the fallback).
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(fitWordmark).catch(() => {});
+    }
+    return () => {
+      window.removeEventListener("resize", fitWordmark);
+      ro.disconnect();
+    };
+  }, [fitWordmark]);
 
   // Refract the wordmark through the single global glass instance.
   useEffect(() => {
@@ -86,43 +131,63 @@ export function SiteFooter({ showLinks = true }: { showLinks?: boolean }) {
       }
       gsap.set(".foot__reveal", { opacity: 0, y: 16 });
       ScrollTrigger.batch(".foot__reveal", {
-        start: "top 92%",
+        start: "top 94%",
         onEnter: (els) =>
           gsap.to(els, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: "power3.out", overwrite: true }),
       });
-      gsap.from(".foot__wordmark-inner", {
-        yPercent: 108,
-        duration: 1.1,
-        ease: "power4.out",
-        scrollTrigger: { trigger: ".foot__wordmark", start: "top 88%" },
-        onUpdate: markGlassDirty,
-        onComplete: markGlassDirty,
-      });
+      // Scroll-driven wordmark reveal that COMPLETES before the page bottom:
+      // scrubbed from when the wordmark enters to when its top reaches ~45vh.
+      gsap.fromTo(
+        ".foot__wordmark-inner",
+        { yPercent: 115 },
+        {
+          yPercent: 0,
+          ease: "none",
+          scrollTrigger: {
+            // Completes while the wordmark top is still ~72% down the viewport —
+            // reachable well before the page bottom (footer top only reaches
+            // ~60% at max scroll), so the reveal finishes before the visitor
+            // lands at the bottom.
+            trigger: ".foot__wordmark",
+            start: "top 96%",
+            end: "top 72%",
+            scrub: 0.5,
+            onUpdate: markGlassDirty,
+            onRefresh: markGlassDirty,
+          },
+        }
+      );
     },
     { scope: ref, dependencies: [animate] }
   );
 
-  const links = [...CONTACT.links];
-  if (CONTACT.resume.available) {
-    links.push({ label: "Résumé", href: CONTACT.resume.href, external: true });
-  }
-
   const backToTop = () => smoothScrollTo(0);
+
+  // Compact links for non-home routes (the homepage's Contact section already
+  // carries them, so the homepage footer passes showLinks={false}).
+  const byLabel = (lbl: string) => CONTACT.links.find((l) => l.label === lbl);
+  const footerLinks = [
+    { label: "Email", href: `mailto:${CONTACT.email}` },
+    byLabel("LinkedIn"),
+    byLabel("GitHub"),
+    byLabel("Calendly"),
+    ...(CONTACT.resume.available
+      ? [{ label: "Résumé", href: CONTACT.resume.href, external: true }]
+      : []),
+  ].filter(Boolean) as { label: string; href: string; external?: boolean }[];
 
   return (
     <footer className="site-footer" ref={ref}>
       <div className="foot__inner">
-        <div className="foot__top">
+        {/* Top layer — place, live local time, (links off-home,) back to top */}
+        <div className="foot__bar foot__bar--top foot__reveal">
+          <span className="foot__loc">{CONTACT.location}</span>
+          <span className="foot__time" suppressHydrationWarning>
+            {time ?? " "}
+          </span>
           {showLinks && (
-            <nav className="foot__links foot__reveal" aria-label="Elsewhere">
-              <a className="c-link" href={`mailto:${CONTACT.email}`}>
-                <span className="c-link__inner" aria-hidden="true">
-                  <span>Email</span>
-                  <span>Email</span>
-                </span>
-                <span className="sr-only">Email</span>
-              </a>
-              {links.map((l) => (
+            <nav className="foot__links" aria-label="Elsewhere">
+              {footerLinks.map((l) => (
                 <a
                   key={l.label}
                   className="c-link"
@@ -140,30 +205,33 @@ export function SiteFooter({ showLinks = true }: { showLinks?: boolean }) {
               ))}
             </nav>
           )}
-          <button type="button" className="foot__totop foot__reveal" onClick={backToTop}>
+          <button type="button" className="foot__totop" onClick={backToTop}>
             <span>Back to top</span>
             <span className="foot__totop-arrow" aria-hidden="true">↑</span>
           </button>
         </div>
 
-        <div className="foot__meta foot__reveal">
-          <span className="foot__loc">{CONTACT.location}</span>
-          <span className="foot__time" suppressHydrationWarning>
-            {time ?? " "}
+        {/* Middle layer — oversized wordmark, measured to fill the width */}
+        <div
+          className="foot__wordmark"
+          ref={wordRef}
+          style={glassRendering ? { opacity: 0 } : undefined}
+          aria-hidden="true"
+        >
+          <span className="foot__wordmark-mask">
+            <span className="foot__wordmark-inner" ref={innerRef}>
+              {WORDMARK}
+            </span>
           </span>
-          <span className="foot__copy">© {year} {CONTACT.name}</span>
         </div>
-      </div>
 
-      <div
-        className="foot__wordmark"
-        ref={wordRef}
-        style={glassRendering ? { opacity: 0 } : undefined}
-        aria-hidden="true"
-      >
-        <span className="foot__wordmark-mask">
-          <span className="foot__wordmark-inner">{WORDMARK}</span>
-        </span>
+        {/* Bottom layer — authorship + copyright */}
+        <div className="foot__bar foot__bar--bottom foot__reveal">
+          <span className="foot__credit">Designed &amp; developed by me</span>
+          <span className="foot__copy">
+            © {year} {CONTACT.name}
+          </span>
+        </div>
       </div>
     </footer>
   );

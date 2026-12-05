@@ -48,19 +48,32 @@ export function ContactSection() {
     { scope: ref, dependencies: [animate] }
   );
 
-  const links = [...CONTACT.links];
+  const directLinks = CONTACT.links.filter((l) => l.kind === "direct");
+  const profileLinks: typeof CONTACT.links = CONTACT.links.filter((l) => l.kind === "profile");
   if (CONTACT.resume.available) {
-    links.push({ label: "Résumé", href: CONTACT.resume.href, external: true });
+    profileLinks.push({ label: "Résumé", href: CONTACT.resume.href, external: true, kind: "profile" });
   }
+
+  const renderLink = (l: (typeof CONTACT.links)[number]) => (
+    <a
+      key={l.label}
+      className="c-link"
+      href={l.href}
+      {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      {...(l.label === "Résumé" ? { download: "" } : {})}
+    >
+      <span className="c-link__inner" aria-hidden="true">
+        <span>{l.label}</span>
+        <span>{l.label}</span>
+      </span>
+      <span className="sr-only">{l.label}</span>
+      {l.external && <span className="c-link__arrow" aria-hidden="true">↗</span>}
+    </a>
+  );
 
   return (
     <section className="contact" id="contact" ref={ref} aria-label="Contact">
       <div className="contact__inner">
-        <span className="contact__eyebrow contact__reveal">
-          <span className="contact__dot" aria-hidden="true" />
-          {CONTACT.availability}
-        </span>
-
         <h2 className="contact__head">
           {CONTACT.headline.map((line, i) => (
             <span className={`contact__line contact__line--${i}`} key={line}>
@@ -71,41 +84,41 @@ export function ContactSection() {
           ))}
         </h2>
 
-        <div className="contact__email-row contact__reveal">
-          <button
-            type="button"
-            className={`contact__email${copied ? " is-copied" : ""}`}
-            onClick={copyEmail}
-            aria-label={`Copy email address ${CONTACT.email}`}
-          >
-            <span className="contact__email-text">{CONTACT.email}</span>
-            <span className="contact__email-copy" aria-hidden="true">
-              {copied ? "Copied" : "Click to copy"}
-            </span>
-          </button>
-          <a className="contact__mailto" href={`mailto:${CONTACT.email}`} aria-label="Open email client">
-            <span className="contact__mailto-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
+        <div className="contact__grid contact__reveal">
+          {/* Direct — the ways to reach me now */}
+          <div className="contact__col">
+            <span className="contact__col-label">Direct</span>
+            <div className="contact__email-row">
+              <button
+                type="button"
+                className={`contact__email${copied ? " is-copied" : ""}`}
+                onClick={copyEmail}
+                aria-label={`Copy email address ${CONTACT.email}`}
+              >
+                <span className="contact__email-text">{CONTACT.email}</span>
+                <span className="contact__email-copy" aria-hidden="true">
+                  {copied ? "Copied" : "Click to copy"}
+                </span>
+              </button>
+              <a className="contact__mailto" href={`mailto:${CONTACT.email}`} aria-label="Open email client">
+                <span className="contact__mailto-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+            {directLinks.length > 0 && (
+              <nav className="contact__col-links" aria-label="Book a call">
+                {directLinks.map(renderLink)}
+              </nav>
+            )}
+          </div>
 
-        <nav className="contact__links contact__reveal" aria-label="Elsewhere">
-          {links.map((l) => (
-            <a
-              key={l.label}
-              className="c-link"
-              href={l.href}
-              {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              {...(l.label === "Résumé" ? { download: "" } : {})}
-            >
-              <span className="c-link__inner" aria-hidden="true">
-                <span>{l.label}</span>
-                <span>{l.label}</span>
-              </span>
-              <span className="sr-only">{l.label}</span>
-              {l.external && <span className="c-link__arrow" aria-hidden="true">↗</span>}
-            </a>
-          ))}
-        </nav>
+          {/* Elsewhere — profiles and documents */}
+          <div className="contact__col contact__col--end">
+            <span className="contact__col-label">Elsewhere</span>
+            <nav className="contact__col-links" aria-label="Profiles">
+              {profileLinks.map(renderLink)}
+            </nav>
+          </div>
+        </div>
       </div>
     </section>
   );

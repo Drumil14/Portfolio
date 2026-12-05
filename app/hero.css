@@ -261,27 +261,76 @@
 }
 
 /* ---------- bottom row ---------- */
-.hero__status {
+/* Availability — a personal editorial line that rolls over and leads to Contact
+   (replaces the old pulsing status pill). */
+.hero__avail {
   position: absolute;
   left: var(--edge);
   bottom: var(--edge);
   display: flex;
-  align-items: center;
-  gap: 0.85em;
+  flex-direction: column;
+  gap: 0.35em;
+  text-decoration: none;
+  color: var(--ink);
 }
-.hero__status-dot {
-  width: 0.56em;
-  height: 0.56em;
-  border-radius: 50%;
+.hero__avail-kicker {
+  font-size: clamp(0.58rem, 0.72vw, 0.72rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+.hero__avail-line {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45em;
+  font-size: clamp(0.98rem, 1.15vw, 1.2rem);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.hero__avail-roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.32;
+}
+.hero__avail-roll span {
+  display: block;
+  transition: transform 0.55s var(--easing);
+}
+.hero__avail-roll span:nth-child(2) {
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+.hero__avail:hover .hero__avail-roll span,
+.hero__avail:focus-visible .hero__avail-roll span {
+  transform: translateY(-100%);
+}
+.hero__avail-roll::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0.1em;
+  width: 100%;
+  height: 1px;
   background: var(--copper);
-  flex: none;
-  box-shadow: 0 0 0 0 rgba(183, 130, 96, 0.5);
-  animation: statusPulse 3.2s var(--easing) infinite;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--easing);
 }
-@keyframes statusPulse {
-  0% { box-shadow: 0 0 0 0 rgba(183, 130, 96, 0.45); }
-  70% { box-shadow: 0 0 0 7px rgba(183, 130, 96, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(183, 130, 96, 0); }
+.hero__avail:hover .hero__avail-roll::after,
+.hero__avail:focus-visible .hero__avail-roll::after {
+  transform: scaleX(1);
+}
+.hero__avail-arrow {
+  font-size: 0.82em;
+  color: var(--ink-soft);
+  transition: transform 0.4s var(--easing), color 0.3s var(--easing);
+}
+.hero__avail:hover .hero__avail-arrow,
+.hero__avail:focus-visible .hero__avail-arrow {
+  transform: translate(0.22em, -0.22em);
+  color: var(--copper);
 }
 
 .hero__scroll {
@@ -307,7 +356,6 @@
 }
 
 /* motion disabled: silence non-essential decorative motion */
-.hero--still .hero__status-dot,
 .hero--still .hero__scroll-arrow {
   animation: none;
 }
@@ -397,7 +445,7 @@
     font-size: 0.68rem;
     line-height: 1.95;
   }
-  .hero__status {
+  .hero__avail {
     bottom: var(--edge);
   }
   .hero__scroll {

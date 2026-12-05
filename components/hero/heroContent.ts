@@ -26,7 +26,8 @@ export const NAV_LINKS = [
   { label: "CONTACT", href: "#contact" },
 ] as const;
 
-export const STATUS = "OPEN TO FULL-TIME OPPORTUNITIES";
+/** Availability — a personal editorial line (links to Contact), not a status pill. */
+export const AVAILABILITY = { kicker: "Currently", line: "Looking for my next team." };
 
 /**
  * Near-monochromatic palette. The fluid is grayscale ink; champagne/silver are

@@ -182,151 +182,162 @@
 
 /* ================================================================== *
  *  04 / 05 / 06 — Career · Education · Tech stack
+ *  A wider editorial composition that breaks out past the reading column:
+ *  content caps at 1440px with the same --edge page gutters as the rest of
+ *  the page, so it feels wider but still aligned to the design system.
  * ================================================================== */
-.ab-block {
-  margin-top: clamp(3rem, 8vh, 6.5rem);
+.about__wide {
+  max-width: calc(1440px + 2 * var(--edge));
+  margin-inline: auto;
+  padding-inline: var(--edge);
 }
-.ab-block__title {
-  margin: 0 0 1.8rem;
+
+/* ---- Career + Education: two columns on desktop ---- */
+.ab-exp {
+  margin-top: clamp(4rem, 10vh, 9rem);
+}
+.ab-exp__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 5vw, 6rem);
+}
+.ab-exp__title {
+  margin: 0 0 clamp(1.4rem, 2.4vw, 2.4rem);
   font-weight: 400;
-  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(2.75rem, 3.9vw, 3.5rem); /* ~44–56px */
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   color: var(--ink);
 }
-.ab-list {
+.ab-roles {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.ab-list__row {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: start;
-  gap: 1rem;
-  padding: 1.05rem 0;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+.ab-role {
+  padding: clamp(1.5rem, 2.4vw, 2.5rem) 0;
+  border-top: 1px solid var(--rule);
 }
-.ab-list__row:last-child {
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+.ab-roles .ab-role:last-child {
+  border-bottom: 1px solid var(--rule);
 }
-/* A fixed-width logo rail: square emblems and wider wordmarks both sit, left-
-   aligned, in the same slot — so brand proportions are preserved (no stretch /
-   clip) and every org name still starts at the same x. Vertical rhythm (height,
-   row padding) is unchanged. */
-.ab-list__logo {
-  width: 46px;
-  height: 26px;
+.ab-role__logo {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  overflow: hidden;
-  flex: none;
-  margin-top: 0.1rem;
+  height: 52px;
+  margin-bottom: clamp(0.9rem, 1.4vw, 1.3rem);
 }
-.ab-list__logo img {
-  max-width: 100%;
-  max-height: 100%;
+.ab-role__logo img {
+  max-height: 52px;
+  max-width: 132px; /* caps the wide JETSWEAT wordmark; emblems stay ~52px */
   width: auto;
   height: auto;
   object-fit: contain;
+  transition: transform 0.4s var(--easing);
 }
-/* First-letter fallback keeps the original 26px chip (left-aligned in the rail). */
-.ab-list__logo > span {
+.ab-role:hover .ab-role__logo img {
+  transform: translateY(-3px);
+}
+.ab-role__head {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
-  border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
-  font-size: 0.72rem;
-  color: var(--ink-soft);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
 }
-.ab-list__main {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-.ab-list__org {
-  font-size: 1rem;
+.ab-role__org {
+  font-size: clamp(1.375rem, 1.7vw, 1.6rem); /* ~22–26px */
+  letter-spacing: -0.01em;
   color: var(--ink);
 }
-.ab-list__pos {
-  font-size: 0.9rem;
-  color: var(--ink-soft);
-}
-.ab-list__dates {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.2rem;
-  text-align: right;
-  font-size: 0.82rem;
+.ab-role__dates {
+  flex: none;
+  font-size: clamp(0.9rem, 0.95vw, 1rem);
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.ab-list__meta {
-  font-size: 0.74rem;
+.ab-role__pos {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: clamp(1rem, 1.05vw, 1.125rem); /* ~16–18px */
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.ab-role__meta {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
   color: var(--copper);
 }
 
-/* tech stack */
-.ab-tech {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+/* ---- Tech stack: categorised icon grid, categories flow into 2 columns ---- */
+.ab-tech2 {
+  margin-top: clamp(4.5rem, 11vh, 10rem);
 }
-.ab-tech__group {
-  display: grid;
-  gap: 0.6rem;
+.ab-tech2__title {
+  margin: 0 0 clamp(2rem, 3.2vw, 3.2rem);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 3.9vw, 3.5rem); /* ~44–56px */
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--ink);
 }
-.ab-tech__label {
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+.ab-tech2__cols {
+  columns: 2;
+  column-gap: clamp(2.5rem, 5vw, 6rem);
+}
+.ab-tech2__group {
+  break-inside: avoid;
+  margin-bottom: clamp(2.2rem, 4vw, 3.4rem);
+  padding-top: clamp(1.2rem, 2vw, 1.8rem);
+  border-top: 1px solid var(--rule);
+}
+.ab-tech2__group:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.ab-tech2__label {
+  display: block;
+  margin-bottom: clamp(1.1rem, 1.8vw, 1.6rem);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--copper);
 }
-.ab-tech__items {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.ab-tech2__items {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem 1.3rem;
+  gap: clamp(1.3rem, 1.8vw, 2rem) clamp(1.4rem, 2vw, 2.2rem);
 }
-.ab-tech__item {
-  display: inline-flex;
+.ab-tech2__item {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.5em;
-  font-size: 0.94rem;
-  color: var(--ink);
+  gap: 0.65rem;
+  width: 78px;
+  text-align: center;
 }
-.ab-tech__icon {
-  display: inline-flex;
+.ab-tech2__icon {
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 1.5em;
-  height: 1.5em;
-  border-radius: 5px;
-  background: color-mix(in srgb, var(--ink) 7%, transparent);
-  border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
-  font-size: 0.7em;
-  font-weight: 600;
-  color: var(--ink-soft);
+  width: 44px;
+  height: 44px;
+  transition: transform 0.4s var(--easing);
 }
-/* Official brand logo: no chip chrome, just the mark (consistent 1.5em box
-   keeps every item aligned and evenly sized). */
-.ab-tech__icon--logo {
-  background: none;
-  border: 0;
+.ab-tech2__item:hover .ab-tech2__icon {
+  transform: translateY(-5px);
 }
-.ab-tech__icon--logo img {
+.ab-tech2__icon img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
+}
+.ab-tech2__name {
+  font-size: clamp(0.95rem, 1vw, 1.0625rem); /* ~15–17px */
+  line-height: 1.25;
+  color: var(--ink);
 }
 
 /* ================================================================== *
@@ -365,6 +376,14 @@
   }
 }
 
+/* Tablet: Career + Education stack, tech keeps two balanced columns. */
+@media (max-width: 900px) {
+  .ab-exp__grid {
+    grid-template-columns: 1fr;
+    gap: clamp(2.5rem, 6vh, 4rem);
+  }
+}
+
 @media (max-width: 760px) {
   .ab-head {
     max-width: 100%;
@@ -377,16 +396,13 @@
   }
 }
 
-@media (max-width: 540px) {
-  .ab-list__row {
-    grid-template-columns: auto 1fr;
-    gap: 0.5rem 0.9rem;
+/* Mobile: single-column tech grid; the icon row reflows naturally. */
+@media (max-width: 600px) {
+  .ab-tech2__cols {
+    columns: 1;
   }
-  .ab-list__dates {
-    grid-column: 2;
-    align-items: flex-start;
-    text-align: left;
-    margin-top: 0.3rem;
+  .ab-tech2__items {
+    gap: 1.4rem 1.6rem;
   }
 }
 

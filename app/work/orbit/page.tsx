@@ -14,7 +14,7 @@ export default function OrbitCaseStudyPage() {
     <>
       <GlobalNav />
       <OrbitCaseStudy />
-      <SiteFooter />
+      <SiteFooter showLinks />
     </>
   );
 }

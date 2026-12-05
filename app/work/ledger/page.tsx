@@ -14,7 +14,7 @@ export default function LedgerCaseStudyPage() {
     <>
       <GlobalNav />
       <LedgerCaseStudy />
-      <SiteFooter />
+      <SiteFooter showLinks />
     </>
   );
 }

@@ -9,7 +9,8 @@ import { HeroGlassLayer } from "./HeroGlassLayer";
 import { CustomCursor } from "./CustomCursor";
 import { useMotion } from "./MotionContext";
 import type { HeadlineController } from "./HeadlineController";
-import { STATUS } from "./heroContent";
+import { AVAILABILITY } from "./heroContent";
+import { smoothScrollTo } from "@/lib/scroll/smoothScrollTo";
 
 gsap.registerPlugin(useGSAP);
 
@@ -115,10 +116,24 @@ export function Hero() {
             <span className="accent">interaction.</span>
           </p>
 
-          <div className="hero__status reveal">
-            <span className="hero__status-dot" aria-hidden="true" />
-            <span className="eyebrow">{STATUS}</span>
-          </div>
+          <a
+            className="hero__avail reveal"
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              smoothScrollTo("#contact");
+            }}
+          >
+            <span className="hero__avail-kicker">{AVAILABILITY.kicker}</span>
+            <span className="hero__avail-line">
+              <span className="hero__avail-roll" aria-hidden="true">
+                <span>{AVAILABILITY.line}</span>
+                <span>{AVAILABILITY.line}</span>
+              </span>
+              <span className="hero__avail-arrow" aria-hidden="true">↗</span>
+            </span>
+            <span className="sr-only">{AVAILABILITY.line} — go to contact</span>
+          </a>
           <div className="hero__scroll reveal">
             <span className="eyebrow eyebrow--soft">SCROLL</span>
             <span className="hero__scroll-arrow eyebrow" aria-hidden="true">

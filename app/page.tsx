@@ -17,9 +17,7 @@ export default function Home() {
       <WhatIDo />
       <AboutMe />
       <ContactSection />
-      {/* Contact section already carries the prominent links, so the footer
-          drops its link row here to avoid repeating them. */}
-      <SiteFooter showLinks={false} />
+      <SiteFooter />
     </>
   );
 }

@@ -13,21 +13,22 @@ export interface ContactLink {
   href: string;
   /** External links open in a new tab and show an up-right arrow. */
   external?: boolean;
+  /** "direct" = a way to reach Drumil now (Calendly); "profile" = a profile/asset. */
+  kind?: "direct" | "profile";
 }
 
 export const CONTACT = {
   name: "Drumil Mistry",
   email: "drumilmistry14@gmail.com",
-  availability: "Open to full-time opportunities",
-  location: "New Jersey, United States",
+  location: "New Jersey, USA",
   timezone: "America/New_York",
 
-  headline: ["Let's make", "something."] as const,
+  headline: ["Let's build", "something good."] as const,
 
   links: [
-    { label: "LinkedIn", href: LINKEDIN_URL, external: true },
-    { label: "GitHub", href: "https://github.com/Drumil14", external: true },
-    { label: "Calendly", href: "https://calendly.com/drumilmistry14/30min", external: true },
+    { label: "Calendly", href: "https://calendly.com/drumilmistry14/30min", external: true, kind: "direct" },
+    { label: "LinkedIn", href: LINKEDIN_URL, external: true, kind: "profile" },
+    { label: "GitHub", href: "https://github.com/Drumil14", external: true, kind: "profile" },
   ] satisfies ContactLink[],
 
   /** Résumé download — PDF lives at public/drumil-mistry-resume.pdf. */

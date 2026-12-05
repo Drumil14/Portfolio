@@ -14,7 +14,7 @@ export default function ForgeUiCaseStudyPage() {
     <>
       <GlobalNav />
       <ForgeUiCaseStudy />
-      <SiteFooter />
+      <SiteFooter showLinks />
     </>
   );
 }

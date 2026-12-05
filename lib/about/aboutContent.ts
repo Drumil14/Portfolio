@@ -35,8 +35,6 @@ export const CAREER: { title: string; entries: Role[] } = {
   entries: [
     { org: "JetSweat", position: "Design Engineer Intern", dates: "Nov 2025 — Jan 2026", logo: "/about/logos/jetsweat.png" },
     { org: "Prodigy Infotech", position: "Frontend Developer Intern", dates: "Sep 2023 — Oct 2023", logo: "/about/logos/prodigy-infotech.svg" },
-    // Code Clause: official logo unavailable (site offline) — first-letter fallback.
-    { org: "Code Clause", position: "Frontend Developer Intern", dates: "Dec 2022 — Jan 2023" },
   ],
 };
 

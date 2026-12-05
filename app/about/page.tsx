@@ -14,7 +14,7 @@ export default function About() {
     <>
       <GlobalNav />
       <AboutPage />
-      <SiteFooter />
+      <SiteFooter showLinks />
     </>
   );
 }

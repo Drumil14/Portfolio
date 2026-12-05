@@ -10,28 +10,37 @@ import { PhotoCollection } from "./PhotoCollection";
 
 if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
-function RoleList({ data }: { data: { title: string; entries: Role[] } }) {
+/** One career/education entry — logo above, then org + dates, then position.
+ *  Logo sits on its own line so wide wordmarks (JetSweat) and square emblems
+ *  both display at their native proportions without forcing text misalignment. */
+function RoleEntry({ e }: { e: Role }) {
   return (
-    <section className="ab-col ab-block">
-      <h2 className="ab-block__title ab-reveal">{data.title}</h2>
-      <ul className="ab-list">
+    <li className="ab-role ab-reveal">
+      {e.logo && (
+        <span className="ab-role__logo" aria-hidden="true">
+          <img src={e.logo} alt="" loading="lazy" decoding="async" />
+        </span>
+      )}
+      <span className="ab-role__head">
+        <span className="ab-role__org">{e.org}</span>
+        <span className="ab-role__dates">{e.dates}</span>
+      </span>
+      <span className="ab-role__pos">{e.position}</span>
+      {e.meta && <span className="ab-role__meta">{e.meta}</span>}
+    </li>
+  );
+}
+
+function ExperienceColumn({ data }: { data: { title: string; entries: Role[] } }) {
+  return (
+    <div className="ab-exp__col">
+      <h2 className="ab-exp__title ab-reveal">{data.title}</h2>
+      <ul className="ab-roles">
         {data.entries.map((e) => (
-          <li className="ab-list__row ab-reveal" key={e.org + e.dates}>
-            <span className="ab-list__logo" aria-hidden="true">
-              {e.logo ? <img src={e.logo} alt="" loading="lazy" decoding="async" /> : <span>{e.org[0]}</span>}
-            </span>
-            <span className="ab-list__main">
-              <span className="ab-list__org">{e.org}</span>
-              <span className="ab-list__pos">{e.position}</span>
-            </span>
-            <span className="ab-list__dates">
-              <span>{e.dates}</span>
-              {e.meta && <span className="ab-list__meta">{e.meta}</span>}
-            </span>
-          </li>
+          <RoleEntry e={e} key={e.org + e.dates} />
         ))}
       </ul>
-    </section>
+    </div>
   );
 }
 
@@ -44,7 +53,7 @@ export function AboutPage() {
     () => {
       if (!animate) {
         gsap.set(".ab-head__inner", { yPercent: 0 });
-        gsap.set(".ab-reveal, .ab-head__eyebrow, .ab-bio p", { opacity: 1, y: 0 });
+        gsap.set(".ab-reveal, .ab-head__eyebrow, .ab-bio p, .ab-tech2__item", { opacity: 1, y: 0 });
         return;
       }
       const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
@@ -52,12 +61,20 @@ export function AboutPage() {
         .from(".ab-head__inner", { yPercent: 115, duration: 1.05 }, 0.15)
         .from(".ab-bio p", { opacity: 0, y: 16, duration: 0.8, stagger: 0.12 }, 0.5);
 
-      // Calm scroll-in reveals for the lists + photo canvas.
-      gsap.set(".ab-reveal", { opacity: 0, y: 22 });
+      // Calm scroll-in reveals for headings, dividers, role entries + photo.
+      gsap.set(".ab-reveal", { opacity: 0, y: 24 });
       ScrollTrigger.batch(".ab-reveal", {
-        start: "top 90%",
+        start: "top 88%",
         onEnter: (els) =>
-          gsap.to(els, { opacity: 1, y: 0, duration: 0.75, stagger: 0.07, ease: "power3.out", overwrite: true }),
+          gsap.to(els, { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: "power3.out", overwrite: true }),
+      });
+
+      // Staggered reveal for the tech-stack icons as each category enters.
+      gsap.set(".ab-tech2__item", { opacity: 0, y: 18 });
+      ScrollTrigger.batch(".ab-tech2__item", {
+        start: "top 92%",
+        onEnter: (els) =>
+          gsap.to(els, { opacity: 1, y: 0, duration: 0.6, stagger: 0.045, ease: "power3.out", overwrite: true }),
       });
     },
     { scope: rootRef, dependencies: [animate] }
@@ -85,35 +102,38 @@ export function AboutPage() {
         <div className="ab-reveal">
           <PhotoCollection />
         </div>
+      </div>
 
-        {/* 04 / 05 — Career + Education */}
-        <RoleList data={CAREER} />
-        <RoleList data={EDUCATION} />
+      {/* 04 / 05 / 06 — wider editorial composition (breaks out past the reading
+          column): Career + Education side by side, then the tech-stack grid. */}
+      <div className="about__wide">
+        <section className="ab-exp" aria-label="Career and education">
+          <div className="ab-exp__grid">
+            <ExperienceColumn data={CAREER} />
+            <ExperienceColumn data={EDUCATION} />
+          </div>
+        </section>
 
-        {/* 06 — Tech stack */}
-        <section className="ab-col ab-block">
-          <h2 className="ab-block__title ab-reveal">{TECH_STACK.title}</h2>
-          <div className="ab-tech">
+        <section className="ab-tech2" aria-label="Tech stack">
+          <h2 className="ab-tech2__title ab-reveal">{TECH_STACK.title}</h2>
+          <div className="ab-tech2__cols">
             {TECH_STACK.groups.map((g) => (
-              <div className="ab-tech__group ab-reveal" key={g.label}>
-                <span className="ab-tech__label">{g.label}</span>
-                <ul className="ab-tech__items">
+              <div className="ab-tech2__group" key={g.label}>
+                <span className="ab-tech2__label ab-reveal">{g.label}</span>
+                <div className="ab-tech2__items">
                   {g.items.map((it) => (
-                    <li className="ab-tech__item" key={it.name}>
-                      <span
-                        className={`ab-tech__icon${it.icon ? " ab-tech__icon--logo" : ""}`}
-                        aria-hidden="true"
-                      >
+                    <div className="ab-tech2__item" key={it.name}>
+                      <span className="ab-tech2__icon" aria-hidden="true">
                         {it.icon ? (
                           <img src={`/about/logos/tech/${it.icon}.svg`} alt="" loading="lazy" decoding="async" />
                         ) : (
                           it.name[0]
                         )}
                       </span>
-                      <span>{it.name}</span>
-                    </li>
+                      <span className="ab-tech2__name">{it.name}</span>
+                    </div>
                   ))}
-                </ul>
+                </div>
               </div>
             ))}
           </div>

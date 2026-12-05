@@ -14,7 +14,7 @@ export default function ApplyFlowCaseStudyPage() {
     <>
       <GlobalNav />
       <ApplyFlowCaseStudy />
-      <SiteFooter />
+      <SiteFooter showLinks />
     </>
   );
 }
