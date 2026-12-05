@@ -196,6 +196,9 @@
 }
 .cs-open__title {
   margin: 0 0 1.8rem;
+  /* Semantic <h1>: inherit the body font so it renders exactly like the former
+     <div> (no UA bold / 2em size); the inner span owns the display sizing. */
+  font: inherit;
 }
 .cs-open__title-mask {
   display: inline-block;

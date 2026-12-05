@@ -29,7 +29,7 @@ function ChapterHeading({ index, label }: { index: string; label: string }) {
 export function ForgeUiCaseStudy() {
   const cs = FORGEUI;
   const articleRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const { glassRendering, motionEnabled, reducedMotion } = useMotion();
   const animate = motionEnabled && !reducedMotion;
   const glassTitle = glassRendering;
@@ -110,11 +110,11 @@ export function ForgeUiCaseStudy() {
           <span className="cs-open__eyebrow cs-reveal-up">
             Case Study <span className="cs-open__eyebrow-num">{cs.meta.number} / {cs.meta.total}</span>
           </span>
-          <div className="cs-open__title" ref={titleRef} style={glassTitle ? { opacity: 0 } : undefined}>
+          <h1 className="cs-open__title" ref={titleRef} style={glassTitle ? { opacity: 0 } : undefined}>
             <span className="cs-open__title-mask">
               <span className="cs-open__title-inner">{cs.meta.title}</span>
             </span>
-          </div>
+          </h1>
           <p className="cs-open__intro cs-reveal-up">{cs.meta.intro}</p>
 
           <div className="cs-open__bar">

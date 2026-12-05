@@ -100,7 +100,7 @@ export function SelectedWork() {
     <section className="work" ref={sectionRef} id="work" aria-label="Selected work">
       <div className="work__intro">
         <div className="work__intro-head">
-          <span className="work__eyebrow">{WORK_INTRO.label}</span>
+          <h2 className="work__eyebrow">{WORK_INTRO.label}</h2>
           <span className="work__count" aria-hidden="true">
             ({WORK_INTRO.count})
           </span>
