@@ -7,6 +7,22 @@ Warm-ivory palette, near-black type, Geist display font.
 Build scope is **incremental and approval-gated**: build only what Drumil has
 briefed. Do not scaffold future sections ahead of a design brief.
 
+## Final homepage structure (locked)
+
+The homepage is **Hero → Selected Work → A Little About Me → Contact → Footer**.
+That is the complete, approved set — do not add homepage sections.
+
+**Removed and must NOT be reintroduced (Drumil's final decision, 2026-12-05):**
+
+- **"What I Do"** — the four capability rows + interactive preview panel
+  (`components/capabilities/*`, `lib/capabilities.ts`, `app/capabilities.css`).
+- **"My Approach — Design Meets Engineering"** — the Wireframe / Interface / Code
+  transformation (`components/approach/*`, `lib/approach.ts`, `app/approach.css`).
+
+All of the above files were deleted. Selected Work now flows directly into
+A Little About Me (each section's own padding provides the break — no spacer or
+empty container between them). Do not recreate these sections or a replacement.
+
 ---
 
 ## Liquid glass is a permanent part of the visual identity
