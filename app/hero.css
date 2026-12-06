@@ -77,28 +77,31 @@
   color: var(--ink);
   white-space: nowrap;
 }
-/* first word, upper-left — clip box provides the reveal mask for rotation.
-   Full usable width so the longest title (FULL-STACK) never clips. */
+/* first word, upper-left — a FIXED-HEIGHT clip box so rotating titles never
+   shift the layout, and overflow masks every reveal. Full usable width so the
+   longest title (FULL-STACK) never clips horizontally. */
 .hero__hl-first {
   top: 24%;
   left: calc(var(--edge) - 0.01em);
   width: calc(100vw - 2 * var(--edge));
+  height: 1em; /* one cap line — constant regardless of which title shows */
   overflow: hidden;
-  padding: 0.06em 0;
 }
 /* ENGINEER, anchored lower-right, stationary */
 .hero__hl-anchor {
   top: 52%;
   right: calc(var(--edge) - 0.03em);
 }
+/* Every title (current + incoming) shares ONE absolute anchor pinned to the
+   box bottom, so all four words settle on exactly the same baseline and left
+   edge — no flow/absolute mismatch, no post-animation drop. */
 .hero__hl-word {
+  position: absolute;
+  left: 0;
+  bottom: 0;
   display: inline-block;
   white-space: nowrap;
-}
-.hero__hl-word--incoming {
-  position: absolute;
-  top: 0;
-  left: 0;
+  line-height: 1;
 }
 .hero__hl-char {
   display: inline-block;

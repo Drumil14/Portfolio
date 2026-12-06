@@ -28,6 +28,9 @@
 # media source archives (originals kept locally; only derived public/ assets are committed)
 *_Media.zip
 
+# media-capture working notes (local only, not deployed)
+/*_Media_Capture.md
+
 # debug
 npm-debug.log*
 yarn-debug.log*

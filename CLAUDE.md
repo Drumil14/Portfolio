@@ -110,12 +110,13 @@ only bends it locally.
 
 ---
 
-## Dev playgrounds (reference only, not shipped)
+## Dev playgrounds (removed for production)
 
-- `/dev/glass` — the glass variant explorer (lens / field / ribbon) + sliders.
-- `/dev/fluid`, `/dev/hero` — earlier fluid-ink experiments (superseded).
-- `_backup/custom-fluid/` — the original hand-written fluid engine (archived,
-  excluded from tsconfig, imported by nothing).
+The `/dev/*` routes (glass / fluid / hero explorers), their `components/dev/*`
+components, the vendored `lib/fluid-proven/` engine, the `_backup/custom-fluid/`
+archive, and the unused `ogl` dependency were all **deleted during the
+production audit** (no shipped code imported them). Do not reintroduce them —
+the blue fluid background is a final, permanent removal.
 
 ## Gotchas
 
