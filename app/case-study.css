@@ -924,6 +924,21 @@
 .cs-end__arrow {
   font-size: clamp(1.6rem, 3vw, 2.4rem);
   color: var(--ink-soft);
+  transition: transform 0.4s var(--easing);
+}
+/* Whole "Next Project" block is a link to the next case study. */
+.cs-end__link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.cs-end__link:hover .cs-end__arrow {
+  transform: translateX(0.3em);
+}
+.cs-end__link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+  border-radius: 2px;
 }
 .cs-end__soon-tag {
   font-size: 0.64rem;
@@ -938,6 +953,10 @@
 .cs-end__media {
   width: 100%;
   margin-bottom: 3.5rem;
+  transition: box-shadow 0.45s var(--easing);
+}
+.cs-end__link:hover .cs-end__media {
+  box-shadow: 0 16px 44px color-mix(in srgb, var(--ink) 14%, transparent);
 }
 .cs-back {
   display: inline-flex;

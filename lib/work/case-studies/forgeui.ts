@@ -102,7 +102,7 @@ export const FORGEUI: ForgeUiCaseStudy = {
       live: "https://forge-ui-theta.vercel.app/",
       github: "https://github.com/Drumil14/ForgeUI",
     },
-    next: { number: "04", name: "Ledger", slug: "ledger", available: false },
+    next: { number: "04", name: "Ledger", slug: "ledger", available: true },
   },
 
   chapters: [

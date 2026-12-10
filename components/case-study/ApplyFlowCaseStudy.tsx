@@ -10,6 +10,7 @@ import { useMotion } from "@/components/hero/MotionContext";
 import { registerGlassLayer, markGlassDirty } from "@/lib/glass/glassRegistry";
 import { drawGlassTextEl } from "@/lib/glass/rasterizeText";
 import { MediaFrame } from "./MediaFrame";
+import { NextProjectPreview } from "./NextProjectPreview";
 import { CaseStudyNav } from "./CaseStudyNav";
 import { WorkflowJourney } from "./WorkflowJourney";
 import { AiPipeline } from "./AiPipeline";
@@ -201,17 +202,7 @@ export function ApplyFlowCaseStudy() {
 
       {/* Ending */}
       <footer className="cs-end">
-        <div className="cs-end__meta cs-reveal">
-          <span className="cs-end__eyebrow">Next Project — {cs.meta.next.number} / {cs.meta.total}</span>
-        </div>
-        <div className="cs-end__next cs-reveal">
-          <span className={`cs-end__name${cs.meta.next.available ? "" : " cs-end__name--soon"}`} aria-disabled={!cs.meta.next.available}>
-            {cs.meta.next.name}
-          </span>
-          <span className="cs-end__arrow" aria-hidden="true">→</span>
-          {!cs.meta.next.available && <span className="cs-end__soon-tag">Case study in progress</span>}
-        </div>
-        <MediaFrame media={{ kind: "placeholder", label: cs.meta.next.name, aspect: "21 / 9" }} className="cs-end__media cs-reveal" />
+        <NextProjectPreview next={cs.meta.next} total={cs.meta.total} />
         <Link href="/#work" className="cs-back cs-reveal">
           <span className="cs-back__arrow" aria-hidden="true">←</span>
           <span>Back to Work</span>

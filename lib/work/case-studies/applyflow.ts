@@ -75,7 +75,7 @@ export const APPLYFLOW: ApplyFlowCaseStudy = {
       live: "https://applyflow-phi.vercel.app",
       github: "https://github.com/Drumil14/ApplyFlow",
     },
-    next: { number: "03", name: "ForgeUI", slug: "forgeui", available: false },
+    next: { number: "03", name: "ForgeUI", slug: "forgeui", available: true },
   },
 
   chapters: [
