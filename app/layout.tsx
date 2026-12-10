@@ -14,6 +14,7 @@ import "./contact.css";
 import { MotionProvider } from "@/components/hero/MotionContext";
 import { GlobalGlass } from "@/components/glass/GlobalGlass";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { ScrollReset } from "@/components/scroll/ScrollReset";
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION } from "@/lib/site";
 import { CONTACT, LINKEDIN_URL } from "@/lib/contact";
 
@@ -117,6 +118,7 @@ export default function RootLayout({
         <MotionProvider>
           <GlobalGlass />
           <SmoothScroll />
+          <ScrollReset />
           {children}
         </MotionProvider>
       </body>
